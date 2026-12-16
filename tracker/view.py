@@ -36,7 +36,7 @@ def span(low, high, unit):
     if pd.isna(low):
         return "None given"
     if low == high:
-        return "about " + amount(low, unit)
+        return "≈" + amount(low, unit)
     return f"{amount(low, unit).rstrip('B%')}–{amount(high, unit).lstrip('$')}"  # one $ only: Streamlit reads two as a formula
 
 

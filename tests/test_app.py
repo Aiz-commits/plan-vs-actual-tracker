@@ -54,7 +54,7 @@ def test_every_company_and_measure_renders(page, key, ticker):
 def test_company_numbers_jpm():
     at = app("company")
     at.segmented_control(key="company").set_value("JPM").run()
-    assert [x.value for x in at.metric] == ["about $103.0B", "$78.2B", "76%", "$106.2B"]
+    assert [x.value for x in at.metric] == ["≈$103.0B", "$78.2B", "76%", "$106.2B"]
 
 
 def test_slider_moves_the_worst_case_only():
@@ -74,7 +74,7 @@ def test_forecast_page_follows_the_sidebar_limits():
 
 
 @pytest.mark.parametrize("low,high,unit,text", [
-    (96.0, 97.1, "USD bn", "$96.0–97.1B"), (6.02, 6.12, "USD/share", "$6.02–6.12"), (49, 50, "%", "49.0–50.0%"), (103, 103, "USD bn", "about $103.0B"),
+    (96.0, 97.1, "USD bn", "$96.0–97.1B"), (6.02, 6.12, "USD/share", "$6.02–6.12"), (49, 50, "%", "49.0–50.0%"), (103, 103, "USD bn", "≈$103.0B"),
 ])
 def test_plan_ranges_have_one_dollar_sign(low, high, unit, text):
     assert view.span(low, high, unit) == text
