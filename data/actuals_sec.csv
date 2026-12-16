@@ -1,0 +1,291 @@
+ticker,period,period_end,metric,unit,value,method,source_url
+AWK,FY2022Q1,2022-03-31,acquisitions,USD bn,0.005,SEC tag PaymentsToAcquireBusinessesNetOfCashAcquired,https://www.sec.gov/Archives/edgar/data/1410636/000141063623000064/
+AWK,FY2022Q2,2022-06-30,acquisitions,USD bn,0.235,"FY2022YTD2 minus FY2022Q1, SEC tag PaymentsToAcquireBusinessesNetOfCashAcquired",https://www.sec.gov/Archives/edgar/data/1410636/000141063623000116/
+AWK,FY2022YTD2,2022-06-30,acquisitions,USD bn,0.24,SEC tag PaymentsToAcquireBusinessesNetOfCashAcquired,https://www.sec.gov/Archives/edgar/data/1410636/000141063623000116/
+AWK,FY2022Q3,2022-09-30,acquisitions,USD bn,0.048,"FY2022YTD3 minus FY2022YTD2, SEC tag PaymentsToAcquireBusinessesNetOfCashAcquired",https://www.sec.gov/Archives/edgar/data/1410636/000141063623000122/
+AWK,FY2022YTD3,2022-09-30,acquisitions,USD bn,0.288,SEC tag PaymentsToAcquireBusinessesNetOfCashAcquired,https://www.sec.gov/Archives/edgar/data/1410636/000141063623000122/
+AWK,FY2022,2022-12-31,acquisitions,USD bn,0.315,SEC tag PaymentsToAcquireBusinessesNetOfCashAcquired,https://www.sec.gov/Archives/edgar/data/1410636/000141063625000022/
+AWK,FY2022Q4,2022-12-31,acquisitions,USD bn,0.027,"FY2022 minus FY2022YTD3, SEC tag PaymentsToAcquireBusinessesNetOfCashAcquired",https://www.sec.gov/Archives/edgar/data/1410636/000141063625000022/
+AWK,FY2023Q1,2023-03-31,acquisitions,USD bn,0.004,SEC tag PaymentsToAcquireBusinessesNetOfCashAcquired,https://www.sec.gov/Archives/edgar/data/1410636/000141063624000092/
+AWK,FY2023Q2,2023-06-30,acquisitions,USD bn,0.029,"FY2023YTD2 minus FY2023Q1, SEC tag PaymentsToAcquireBusinessesNetOfCashAcquired",https://www.sec.gov/Archives/edgar/data/1410636/000141063624000134/
+AWK,FY2023YTD2,2023-06-30,acquisitions,USD bn,0.033,SEC tag PaymentsToAcquireBusinessesNetOfCashAcquired,https://www.sec.gov/Archives/edgar/data/1410636/000141063624000134/
+AWK,FY2023Q3,2023-09-30,acquisitions,USD bn,0.003,"FY2023YTD3 minus FY2023YTD2, SEC tag PaymentsToAcquireBusinessesNetOfCashAcquired",https://www.sec.gov/Archives/edgar/data/1410636/000141063624000187/
+AWK,FY2023YTD3,2023-09-30,acquisitions,USD bn,0.036,SEC tag PaymentsToAcquireBusinessesNetOfCashAcquired,https://www.sec.gov/Archives/edgar/data/1410636/000141063624000187/
+AWK,FY2023,2023-12-31,acquisitions,USD bn,0.081,SEC tag PaymentsToAcquireBusinessesNetOfCashAcquired,https://www.sec.gov/Archives/edgar/data/1410636/000141063626000034/
+AWK,FY2023Q4,2023-12-31,acquisitions,USD bn,0.045,"FY2023 minus FY2023YTD3, SEC tag PaymentsToAcquireBusinessesNetOfCashAcquired",https://www.sec.gov/Archives/edgar/data/1410636/000141063626000034/
+AWK,FY2024Q1,2024-03-31,acquisitions,USD bn,0.086,SEC tag PaymentsToAcquireBusinessesNetOfCashAcquired,https://www.sec.gov/Archives/edgar/data/1410636/000141063625000083/
+AWK,FY2024Q2,2024-06-30,acquisitions,USD bn,0.033,"FY2024YTD2 minus FY2024Q1, SEC tag PaymentsToAcquireBusinessesNetOfCashAcquired",https://www.sec.gov/Archives/edgar/data/1410636/000141063625000150/
+AWK,FY2024YTD2,2024-06-30,acquisitions,USD bn,0.119,SEC tag PaymentsToAcquireBusinessesNetOfCashAcquired,https://www.sec.gov/Archives/edgar/data/1410636/000141063625000150/
+AWK,FY2024Q3,2024-09-30,acquisitions,USD bn,0.0,"FY2024YTD3 minus FY2024YTD2, SEC tag PaymentsToAcquireBusinessesNetOfCashAcquired",https://www.sec.gov/Archives/edgar/data/1410636/000141063625000173/
+AWK,FY2024YTD3,2024-09-30,acquisitions,USD bn,0.119,SEC tag PaymentsToAcquireBusinessesNetOfCashAcquired,https://www.sec.gov/Archives/edgar/data/1410636/000141063625000173/
+AWK,FY2024,2024-12-31,acquisitions,USD bn,0.417,SEC tag PaymentsToAcquireBusinessesNetOfCashAcquired,https://www.sec.gov/Archives/edgar/data/1410636/000141063626000034/
+AWK,FY2024Q4,2024-12-31,acquisitions,USD bn,0.298,"FY2024 minus FY2024YTD3, SEC tag PaymentsToAcquireBusinessesNetOfCashAcquired",https://www.sec.gov/Archives/edgar/data/1410636/000141063626000034/
+AWK,FY2025Q1,2025-03-31,acquisitions,USD bn,0.003,SEC tag PaymentsToAcquireBusinessesNetOfCashAcquired,https://www.sec.gov/Archives/edgar/data/1410636/000141063626000063/
+AWK,FY2025Q2,2025-06-30,acquisitions,USD bn,0.01,"FY2025YTD2 minus FY2025Q1, SEC tag PaymentsToAcquireBusinessesNetOfCashAcquired",https://www.sec.gov/Archives/edgar/data/1410636/000141063626000120/
+AWK,FY2025YTD2,2025-06-30,acquisitions,USD bn,0.013,SEC tag PaymentsToAcquireBusinessesNetOfCashAcquired,https://www.sec.gov/Archives/edgar/data/1410636/000141063626000120/
+AWK,FY2025Q3,2025-09-30,acquisitions,USD bn,0.009,"FY2025YTD3 minus FY2025YTD2, SEC tag PaymentsToAcquireBusinessesNetOfCashAcquired",https://www.sec.gov/Archives/edgar/data/1410636/000141063626000149/
+AWK,FY2025YTD3,2025-09-30,acquisitions,USD bn,0.022,SEC tag PaymentsToAcquireBusinessesNetOfCashAcquired,https://www.sec.gov/Archives/edgar/data/1410636/000141063626000149/
+AWK,FY2025,2025-12-31,acquisitions,USD bn,0.071,SEC tag PaymentsToAcquireBusinessesNetOfCashAcquired,https://www.sec.gov/Archives/edgar/data/1410636/000141063626000034/
+AWK,FY2025Q4,2025-12-31,acquisitions,USD bn,0.049,"FY2025 minus FY2025YTD3, SEC tag PaymentsToAcquireBusinessesNetOfCashAcquired",https://www.sec.gov/Archives/edgar/data/1410636/000141063626000034/
+AWK,FY2026Q1,2026-03-31,acquisitions,USD bn,0.02,SEC tag PaymentsToAcquireBusinessesNetOfCashAcquired,https://www.sec.gov/Archives/edgar/data/1410636/000141063626000063/
+AWK,FY2026Q2,2026-06-30,acquisitions,USD bn,0.326,"FY2026YTD2 minus FY2026Q1, SEC tag PaymentsToAcquireBusinessesNetOfCashAcquired",https://www.sec.gov/Archives/edgar/data/1410636/000141063626000120/
+AWK,FY2026YTD2,2026-06-30,acquisitions,USD bn,0.346,SEC tag PaymentsToAcquireBusinessesNetOfCashAcquired,https://www.sec.gov/Archives/edgar/data/1410636/000141063626000120/
+AWK,FY2026Q3,2026-09-30,acquisitions,USD bn,0.045,"FY2026YTD3 minus FY2026YTD2, SEC tag PaymentsToAcquireBusinessesNetOfCashAcquired",https://www.sec.gov/Archives/edgar/data/1410636/000141063626000149/
+AWK,FY2026YTD3,2026-09-30,acquisitions,USD bn,0.391,SEC tag PaymentsToAcquireBusinessesNetOfCashAcquired,https://www.sec.gov/Archives/edgar/data/1410636/000141063626000149/
+AWK,FY2022Q1,2022-03-31,capex_gaap,USD bn,0.424,SEC tag PaymentsToAcquirePropertyPlantAndEquipment,https://www.sec.gov/Archives/edgar/data/1410636/000141063623000064/
+AWK,FY2022Q2,2022-06-30,capex_gaap,USD bn,0.571,SEC tag PaymentsToAcquirePropertyPlantAndEquipment,https://www.sec.gov/Archives/edgar/data/1410636/000141063623000116/
+AWK,FY2022YTD2,2022-06-30,capex_gaap,USD bn,0.995,SEC tag PaymentsToAcquirePropertyPlantAndEquipment,https://www.sec.gov/Archives/edgar/data/1410636/000141063623000116/
+AWK,FY2022Q3,2022-09-30,capex_gaap,USD bn,0.602,SEC tag PaymentsToAcquirePropertyPlantAndEquipment,https://www.sec.gov/Archives/edgar/data/1410636/000141063623000122/
+AWK,FY2022YTD3,2022-09-30,capex_gaap,USD bn,1.597,SEC tag PaymentsToAcquirePropertyPlantAndEquipment,https://www.sec.gov/Archives/edgar/data/1410636/000141063623000122/
+AWK,FY2022,2022-12-31,capex_gaap,USD bn,2.297,SEC tag PaymentsToAcquirePropertyPlantAndEquipment,https://www.sec.gov/Archives/edgar/data/1410636/000141063625000022/
+AWK,FY2022Q4,2022-12-31,capex_gaap,USD bn,0.7,"FY2022 minus FY2022YTD3, SEC tag PaymentsToAcquirePropertyPlantAndEquipment",https://www.sec.gov/Archives/edgar/data/1410636/000141063625000022/
+AWK,FY2023Q1,2023-03-31,capex_gaap,USD bn,0.526,SEC tag PaymentsToAcquirePropertyPlantAndEquipment,https://www.sec.gov/Archives/edgar/data/1410636/000141063624000092/
+AWK,FY2023Q2,2023-06-30,capex_gaap,USD bn,0.627,SEC tag PaymentsToAcquirePropertyPlantAndEquipment,https://www.sec.gov/Archives/edgar/data/1410636/000141063623000116/
+AWK,FY2023YTD2,2023-06-30,capex_gaap,USD bn,1.153,SEC tag PaymentsToAcquirePropertyPlantAndEquipment,https://www.sec.gov/Archives/edgar/data/1410636/000141063624000134/
+AWK,FY2023Q3,2023-09-30,capex_gaap,USD bn,0.626,SEC tag PaymentsToAcquirePropertyPlantAndEquipment,https://www.sec.gov/Archives/edgar/data/1410636/000141063623000122/
+AWK,FY2023YTD3,2023-09-30,capex_gaap,USD bn,1.779,SEC tag PaymentsToAcquirePropertyPlantAndEquipment,https://www.sec.gov/Archives/edgar/data/1410636/000141063624000187/
+AWK,FY2023,2023-12-31,capex_gaap,USD bn,2.575,SEC tag PaymentsToAcquirePropertyPlantAndEquipment,https://www.sec.gov/Archives/edgar/data/1410636/000141063626000034/
+AWK,FY2023Q4,2023-12-31,capex_gaap,USD bn,0.796,"FY2023 minus FY2023YTD3, SEC tag PaymentsToAcquirePropertyPlantAndEquipment",https://www.sec.gov/Archives/edgar/data/1410636/000141063626000034/
+AWK,FY2024Q1,2024-03-31,capex_gaap,USD bn,0.609,SEC tag PaymentsToAcquirePropertyPlantAndEquipment,https://www.sec.gov/Archives/edgar/data/1410636/000141063625000083/
+AWK,FY2024Q2,2024-06-30,capex_gaap,USD bn,0.67,"FY2024YTD2 minus FY2024Q1, SEC tag PaymentsToAcquirePropertyPlantAndEquipment",https://www.sec.gov/Archives/edgar/data/1410636/000141063625000150/
+AWK,FY2024YTD2,2024-06-30,capex_gaap,USD bn,1.279,SEC tag PaymentsToAcquirePropertyPlantAndEquipment,https://www.sec.gov/Archives/edgar/data/1410636/000141063625000150/
+AWK,FY2024Q3,2024-09-30,capex_gaap,USD bn,0.683,"FY2024YTD3 minus FY2024YTD2, SEC tag PaymentsToAcquirePropertyPlantAndEquipment",https://www.sec.gov/Archives/edgar/data/1410636/000141063625000173/
+AWK,FY2024YTD3,2024-09-30,capex_gaap,USD bn,1.962,SEC tag PaymentsToAcquirePropertyPlantAndEquipment,https://www.sec.gov/Archives/edgar/data/1410636/000141063625000173/
+AWK,FY2024,2024-12-31,capex_gaap,USD bn,2.856,SEC tag PaymentsToAcquirePropertyPlantAndEquipment,https://www.sec.gov/Archives/edgar/data/1410636/000141063626000034/
+AWK,FY2024Q4,2024-12-31,capex_gaap,USD bn,0.894,"FY2024 minus FY2024YTD3, SEC tag PaymentsToAcquirePropertyPlantAndEquipment",https://www.sec.gov/Archives/edgar/data/1410636/000141063626000034/
+AWK,FY2025Q1,2025-03-31,capex_gaap,USD bn,0.548,SEC tag PaymentsToAcquirePropertyPlantAndEquipment,https://www.sec.gov/Archives/edgar/data/1410636/000141063626000063/
+AWK,FY2025Q2,2025-06-30,capex_gaap,USD bn,0.733,"FY2025YTD2 minus FY2025Q1, SEC tag PaymentsToAcquirePropertyPlantAndEquipment",https://www.sec.gov/Archives/edgar/data/1410636/000141063626000120/
+AWK,FY2025YTD2,2025-06-30,capex_gaap,USD bn,1.281,SEC tag PaymentsToAcquirePropertyPlantAndEquipment,https://www.sec.gov/Archives/edgar/data/1410636/000141063626000120/
+AWK,FY2025Q3,2025-09-30,capex_gaap,USD bn,0.797,"FY2025YTD3 minus FY2025YTD2, SEC tag PaymentsToAcquirePropertyPlantAndEquipment",https://www.sec.gov/Archives/edgar/data/1410636/000141063626000149/
+AWK,FY2025YTD3,2025-09-30,capex_gaap,USD bn,2.078,SEC tag PaymentsToAcquirePropertyPlantAndEquipment,https://www.sec.gov/Archives/edgar/data/1410636/000141063626000149/
+AWK,FY2025,2025-12-31,capex_gaap,USD bn,3.126,SEC tag PaymentsToAcquirePropertyPlantAndEquipment,https://www.sec.gov/Archives/edgar/data/1410636/000141063626000034/
+AWK,FY2025Q4,2025-12-31,capex_gaap,USD bn,1.048,"FY2025 minus FY2025YTD3, SEC tag PaymentsToAcquirePropertyPlantAndEquipment",https://www.sec.gov/Archives/edgar/data/1410636/000141063626000034/
+AWK,FY2026Q1,2026-03-31,capex_gaap,USD bn,0.659,SEC tag PaymentsToAcquirePropertyPlantAndEquipment,https://www.sec.gov/Archives/edgar/data/1410636/000141063626000063/
+AWK,FY2026Q2,2026-06-30,capex_gaap,USD bn,0.86,"FY2026YTD2 minus FY2026Q1, SEC tag PaymentsToAcquirePropertyPlantAndEquipment",https://www.sec.gov/Archives/edgar/data/1410636/000141063626000120/
+AWK,FY2026YTD2,2026-06-30,capex_gaap,USD bn,1.519,SEC tag PaymentsToAcquirePropertyPlantAndEquipment,https://www.sec.gov/Archives/edgar/data/1410636/000141063626000120/
+AWK,FY2026Q3,2026-09-30,capex_gaap,USD bn,0.888,"FY2026YTD3 minus FY2026YTD2, SEC tag PaymentsToAcquirePropertyPlantAndEquipment",https://www.sec.gov/Archives/edgar/data/1410636/000141063626000149/
+AWK,FY2026YTD3,2026-09-30,capex_gaap,USD bn,2.407,SEC tag PaymentsToAcquirePropertyPlantAndEquipment,https://www.sec.gov/Archives/edgar/data/1410636/000141063626000149/
+AWK,FY2022Q1,2022-03-31,eps_gaap,USD/share,0.87,SEC tag EarningsPerShareDiluted,https://www.sec.gov/Archives/edgar/data/1410636/000141063624000050/
+AWK,FY2022Q2,2022-06-30,eps_gaap,USD/share,1.2,SEC tag EarningsPerShareDiluted,https://www.sec.gov/Archives/edgar/data/1410636/000141063624000050/
+AWK,FY2022YTD2,2022-06-30,eps_gaap,USD/share,2.07,SEC tag EarningsPerShareDiluted,https://www.sec.gov/Archives/edgar/data/1410636/000141063623000116/
+AWK,FY2022Q3,2022-09-30,eps_gaap,USD/share,1.63,SEC tag EarningsPerShareDiluted,https://www.sec.gov/Archives/edgar/data/1410636/000141063624000050/
+AWK,FY2022YTD3,2022-09-30,eps_gaap,USD/share,3.7,SEC tag EarningsPerShareDiluted,https://www.sec.gov/Archives/edgar/data/1410636/000141063623000122/
+AWK,FY2022,2022-12-31,eps_gaap,USD/share,4.51,SEC tag EarningsPerShareDiluted,https://www.sec.gov/Archives/edgar/data/1410636/000141063625000022/
+AWK,FY2022Q4,2022-12-31,eps_gaap,USD/share,0.81,SEC tag EarningsPerShareDiluted,https://www.sec.gov/Archives/edgar/data/1410636/000141063624000050/
+AWK,FY2023Q1,2023-03-31,eps_gaap,USD/share,0.91,SEC tag EarningsPerShareDiluted,https://www.sec.gov/Archives/edgar/data/1410636/000141063625000022/
+AWK,FY2023Q2,2023-06-30,eps_gaap,USD/share,1.44,SEC tag EarningsPerShareDiluted,https://www.sec.gov/Archives/edgar/data/1410636/000141063625000022/
+AWK,FY2023YTD2,2023-06-30,eps_gaap,USD/share,2.37,SEC tag EarningsPerShareDiluted,https://www.sec.gov/Archives/edgar/data/1410636/000141063624000134/
+AWK,FY2023Q3,2023-09-30,eps_gaap,USD/share,1.66,SEC tag EarningsPerShareDiluted,https://www.sec.gov/Archives/edgar/data/1410636/000141063625000022/
+AWK,FY2023YTD3,2023-09-30,eps_gaap,USD/share,4.03,SEC tag EarningsPerShareDiluted,https://www.sec.gov/Archives/edgar/data/1410636/000141063624000187/
+AWK,FY2023,2023-12-31,eps_gaap,USD/share,4.9,SEC tag EarningsPerShareDiluted,https://www.sec.gov/Archives/edgar/data/1410636/000141063626000034/
+AWK,FY2023Q4,2023-12-31,eps_gaap,USD/share,0.88,SEC tag EarningsPerShareDiluted,https://www.sec.gov/Archives/edgar/data/1410636/000141063625000022/
+AWK,FY2024Q1,2024-03-31,eps_gaap,USD/share,0.95,SEC tag EarningsPerShareDiluted,https://www.sec.gov/Archives/edgar/data/1410636/000141063625000083/
+AWK,FY2024Q2,2024-06-30,eps_gaap,USD/share,1.42,SEC tag EarningsPerShareDiluted,https://www.sec.gov/Archives/edgar/data/1410636/000141063625000150/
+AWK,FY2024YTD2,2024-06-30,eps_gaap,USD/share,2.37,SEC tag EarningsPerShareDiluted,https://www.sec.gov/Archives/edgar/data/1410636/000141063625000150/
+AWK,FY2024Q3,2024-09-30,eps_gaap,USD/share,1.8,SEC tag EarningsPerShareDiluted,https://www.sec.gov/Archives/edgar/data/1410636/000141063625000173/
+AWK,FY2024YTD3,2024-09-30,eps_gaap,USD/share,4.17,SEC tag EarningsPerShareDiluted,https://www.sec.gov/Archives/edgar/data/1410636/000141063625000173/
+AWK,FY2024,2024-12-31,eps_gaap,USD/share,5.39,SEC tag EarningsPerShareDiluted,https://www.sec.gov/Archives/edgar/data/1410636/000141063626000034/
+AWK,FY2024Q4,2024-12-31,eps_gaap,USD/share,1.22,SEC tag EarningsPerShareDiluted,https://www.sec.gov/Archives/edgar/data/1410636/000141063625000022/
+AWK,FY2025Q1,2025-03-31,eps_gaap,USD/share,1.05,SEC tag EarningsPerShareDiluted,https://www.sec.gov/Archives/edgar/data/1410636/000141063626000063/
+AWK,FY2025Q2,2025-06-30,eps_gaap,USD/share,1.48,SEC tag EarningsPerShareDiluted,https://www.sec.gov/Archives/edgar/data/1410636/000141063626000120/
+AWK,FY2025YTD2,2025-06-30,eps_gaap,USD/share,2.53,SEC tag EarningsPerShareDiluted,https://www.sec.gov/Archives/edgar/data/1410636/000141063626000120/
+AWK,FY2025Q3,2025-09-30,eps_gaap,USD/share,1.94,SEC tag EarningsPerShareDiluted,https://www.sec.gov/Archives/edgar/data/1410636/000141063626000149/
+AWK,FY2025YTD3,2025-09-30,eps_gaap,USD/share,4.47,SEC tag EarningsPerShareDiluted,https://www.sec.gov/Archives/edgar/data/1410636/000141063626000149/
+AWK,FY2025,2025-12-31,eps_gaap,USD/share,5.69,SEC tag EarningsPerShareDiluted,https://www.sec.gov/Archives/edgar/data/1410636/000141063626000034/
+AWK,FY2026Q1,2026-03-31,eps_gaap,USD/share,1.0,SEC tag EarningsPerShareDiluted,https://www.sec.gov/Archives/edgar/data/1410636/000141063626000063/
+AWK,FY2026Q2,2026-06-30,eps_gaap,USD/share,1.61,SEC tag EarningsPerShareDiluted,https://www.sec.gov/Archives/edgar/data/1410636/000141063626000120/
+AWK,FY2026YTD2,2026-06-30,eps_gaap,USD/share,2.61,SEC tag EarningsPerShareDiluted,https://www.sec.gov/Archives/edgar/data/1410636/000141063626000120/
+AWK,FY2026Q3,2026-09-30,eps_gaap,USD/share,1.94,SEC tag EarningsPerShareDiluted,https://www.sec.gov/Archives/edgar/data/1410636/000141063626000149/
+AWK,FY2026YTD3,2026-09-30,eps_gaap,USD/share,4.56,SEC tag EarningsPerShareDiluted,https://www.sec.gov/Archives/edgar/data/1410636/000141063626000149/
+JPM,FY2022Q1,2022-03-31,net_interest_income_gaap,USD bn,13.872,SEC tag InterestIncomeExpenseNet,https://www.sec.gov/Archives/edgar/data/19617/000001961723000310/
+JPM,FY2022Q2,2022-06-30,net_interest_income_gaap,USD bn,15.128,SEC tag InterestIncomeExpenseNet,https://www.sec.gov/Archives/edgar/data/19617/000001961723000432/
+JPM,FY2022YTD2,2022-06-30,net_interest_income_gaap,USD bn,29.0,SEC tag InterestIncomeExpenseNet,https://www.sec.gov/Archives/edgar/data/19617/000001961723000432/
+JPM,FY2022Q3,2022-09-30,net_interest_income_gaap,USD bn,17.518,SEC tag InterestIncomeExpenseNet,https://www.sec.gov/Archives/edgar/data/19617/000001961723000524/
+JPM,FY2022YTD3,2022-09-30,net_interest_income_gaap,USD bn,46.518,SEC tag InterestIncomeExpenseNet,https://www.sec.gov/Archives/edgar/data/19617/000001961723000524/
+JPM,FY2022,2022-12-31,net_interest_income_gaap,USD bn,66.71,SEC tag InterestIncomeExpenseNet,https://www.sec.gov/Archives/edgar/data/19617/000001961725000270/
+JPM,FY2022Q4,2022-12-31,net_interest_income_gaap,USD bn,20.192,"FY2022 minus FY2022YTD3, SEC tag InterestIncomeExpenseNet",https://www.sec.gov/Archives/edgar/data/19617/000001961725000270/
+JPM,FY2023Q1,2023-03-31,net_interest_income_gaap,USD bn,20.711,SEC tag InterestIncomeExpenseNet,https://www.sec.gov/Archives/edgar/data/19617/000001961724000326/
+JPM,FY2023Q2,2023-06-30,net_interest_income_gaap,USD bn,21.779,SEC tag InterestIncomeExpenseNet,https://www.sec.gov/Archives/edgar/data/19617/000001961724000453/
+JPM,FY2023YTD2,2023-06-30,net_interest_income_gaap,USD bn,42.49,SEC tag InterestIncomeExpenseNet,https://www.sec.gov/Archives/edgar/data/19617/000001961724000453/
+JPM,FY2023Q3,2023-09-30,net_interest_income_gaap,USD bn,22.726,SEC tag InterestIncomeExpenseNet,https://www.sec.gov/Archives/edgar/data/19617/000001961724000611/
+JPM,FY2023YTD3,2023-09-30,net_interest_income_gaap,USD bn,65.216,SEC tag InterestIncomeExpenseNet,https://www.sec.gov/Archives/edgar/data/19617/000001961724000611/
+JPM,FY2023,2023-12-31,net_interest_income_gaap,USD bn,89.267,SEC tag InterestIncomeExpenseNet,https://www.sec.gov/Archives/edgar/data/19617/000162828026008131/
+JPM,FY2023Q4,2023-12-31,net_interest_income_gaap,USD bn,24.051,"FY2023 minus FY2023YTD3, SEC tag InterestIncomeExpenseNet",https://www.sec.gov/Archives/edgar/data/19617/000162828026008131/
+JPM,FY2024Q1,2024-03-31,net_interest_income_gaap,USD bn,23.082,SEC tag InterestIncomeExpenseNet,https://www.sec.gov/Archives/edgar/data/19617/000001961725000421/
+JPM,FY2024Q2,2024-06-30,net_interest_income_gaap,USD bn,22.746,SEC tag InterestIncomeExpenseNet,https://www.sec.gov/Archives/edgar/data/19617/000001961725000615/
+JPM,FY2024YTD2,2024-06-30,net_interest_income_gaap,USD bn,45.828,SEC tag InterestIncomeExpenseNet,https://www.sec.gov/Archives/edgar/data/19617/000001961725000615/
+JPM,FY2024Q3,2024-09-30,net_interest_income_gaap,USD bn,23.405,SEC tag InterestIncomeExpenseNet,https://www.sec.gov/Archives/edgar/data/19617/000162828025048859/
+JPM,FY2024YTD3,2024-09-30,net_interest_income_gaap,USD bn,69.233,SEC tag InterestIncomeExpenseNet,https://www.sec.gov/Archives/edgar/data/19617/000162828025048859/
+JPM,FY2024,2024-12-31,net_interest_income_gaap,USD bn,92.583,SEC tag InterestIncomeExpenseNet,https://www.sec.gov/Archives/edgar/data/19617/000162828026008131/
+JPM,FY2024Q4,2024-12-31,net_interest_income_gaap,USD bn,23.35,"FY2024 minus FY2024YTD3, SEC tag InterestIncomeExpenseNet",https://www.sec.gov/Archives/edgar/data/19617/000162828026008131/
+JPM,FY2025Q1,2025-03-31,net_interest_income_gaap,USD bn,23.273,SEC tag InterestIncomeExpenseNet,https://www.sec.gov/Archives/edgar/data/19617/000162828026029344/
+JPM,FY2025Q2,2025-06-30,net_interest_income_gaap,USD bn,23.209,SEC tag InterestIncomeExpenseNet,https://www.sec.gov/Archives/edgar/data/19617/000162828026054343/
+JPM,FY2025YTD2,2025-06-30,net_interest_income_gaap,USD bn,46.482,SEC tag InterestIncomeExpenseNet,https://www.sec.gov/Archives/edgar/data/19617/000162828026054343/
+JPM,FY2025Q3,2025-09-30,net_interest_income_gaap,USD bn,23.966,SEC tag InterestIncomeExpenseNet,https://www.sec.gov/Archives/edgar/data/19617/000162828026069523/
+JPM,FY2025YTD3,2025-09-30,net_interest_income_gaap,USD bn,70.448,SEC tag InterestIncomeExpenseNet,https://www.sec.gov/Archives/edgar/data/19617/000162828026069523/
+JPM,FY2025,2025-12-31,net_interest_income_gaap,USD bn,95.443,SEC tag InterestIncomeExpenseNet,https://www.sec.gov/Archives/edgar/data/19617/000162828026008131/
+JPM,FY2025Q4,2025-12-31,net_interest_income_gaap,USD bn,24.995,"FY2025 minus FY2025YTD3, SEC tag InterestIncomeExpenseNet",https://www.sec.gov/Archives/edgar/data/19617/000162828026008131/
+JPM,FY2026Q1,2026-03-31,net_interest_income_gaap,USD bn,25.366,SEC tag InterestIncomeExpenseNet,https://www.sec.gov/Archives/edgar/data/19617/000162828026029344/
+JPM,FY2026Q2,2026-06-30,net_interest_income_gaap,USD bn,25.511,SEC tag InterestIncomeExpenseNet,https://www.sec.gov/Archives/edgar/data/19617/000162828026054343/
+JPM,FY2026YTD2,2026-06-30,net_interest_income_gaap,USD bn,50.877,SEC tag InterestIncomeExpenseNet,https://www.sec.gov/Archives/edgar/data/19617/000162828026054343/
+JPM,FY2026Q3,2026-09-30,net_interest_income_gaap,USD bn,27.036,SEC tag InterestIncomeExpenseNet,https://www.sec.gov/Archives/edgar/data/19617/000162828026069523/
+JPM,FY2026YTD3,2026-09-30,net_interest_income_gaap,USD bn,77.913,SEC tag InterestIncomeExpenseNet,https://www.sec.gov/Archives/edgar/data/19617/000162828026069523/
+JPM,FY2022Q1,2022-03-31,noninterest_expense,USD bn,19.191,SEC tag NoninterestExpense,https://www.sec.gov/Archives/edgar/data/19617/000001961723000310/
+JPM,FY2022Q2,2022-06-30,noninterest_expense,USD bn,18.749,SEC tag NoninterestExpense,https://www.sec.gov/Archives/edgar/data/19617/000001961723000432/
+JPM,FY2022YTD2,2022-06-30,noninterest_expense,USD bn,37.94,SEC tag NoninterestExpense,https://www.sec.gov/Archives/edgar/data/19617/000001961723000432/
+JPM,FY2022Q3,2022-09-30,noninterest_expense,USD bn,19.178,SEC tag NoninterestExpense,https://www.sec.gov/Archives/edgar/data/19617/000001961723000524/
+JPM,FY2022YTD3,2022-09-30,noninterest_expense,USD bn,57.118,SEC tag NoninterestExpense,https://www.sec.gov/Archives/edgar/data/19617/000001961723000524/
+JPM,FY2022,2022-12-31,noninterest_expense,USD bn,76.14,SEC tag NoninterestExpense,https://www.sec.gov/Archives/edgar/data/19617/000001961725000270/
+JPM,FY2022Q4,2022-12-31,noninterest_expense,USD bn,19.022,"FY2022 minus FY2022YTD3, SEC tag NoninterestExpense",https://www.sec.gov/Archives/edgar/data/19617/000001961725000270/
+JPM,FY2023Q1,2023-03-31,noninterest_expense,USD bn,20.107,SEC tag NoninterestExpense,https://www.sec.gov/Archives/edgar/data/19617/000001961724000326/
+JPM,FY2023Q2,2023-06-30,noninterest_expense,USD bn,20.822,SEC tag NoninterestExpense,https://www.sec.gov/Archives/edgar/data/19617/000001961724000453/
+JPM,FY2023YTD2,2023-06-30,noninterest_expense,USD bn,40.929,SEC tag NoninterestExpense,https://www.sec.gov/Archives/edgar/data/19617/000001961724000453/
+JPM,FY2023Q3,2023-09-30,noninterest_expense,USD bn,21.757,SEC tag NoninterestExpense,https://www.sec.gov/Archives/edgar/data/19617/000001961724000611/
+JPM,FY2023YTD3,2023-09-30,noninterest_expense,USD bn,62.686,SEC tag NoninterestExpense,https://www.sec.gov/Archives/edgar/data/19617/000001961724000611/
+JPM,FY2023,2023-12-31,noninterest_expense,USD bn,87.172,SEC tag NoninterestExpense,https://www.sec.gov/Archives/edgar/data/19617/000162828026008131/
+JPM,FY2023Q4,2023-12-31,noninterest_expense,USD bn,24.486,"FY2023 minus FY2023YTD3, SEC tag NoninterestExpense",https://www.sec.gov/Archives/edgar/data/19617/000162828026008131/
+JPM,FY2024Q1,2024-03-31,noninterest_expense,USD bn,22.757,SEC tag NoninterestExpense,https://www.sec.gov/Archives/edgar/data/19617/000001961725000421/
+JPM,FY2024Q2,2024-06-30,noninterest_expense,USD bn,23.713,SEC tag NoninterestExpense,https://www.sec.gov/Archives/edgar/data/19617/000001961725000615/
+JPM,FY2024YTD2,2024-06-30,noninterest_expense,USD bn,46.47,SEC tag NoninterestExpense,https://www.sec.gov/Archives/edgar/data/19617/000001961725000615/
+JPM,FY2024Q3,2024-09-30,noninterest_expense,USD bn,22.565,SEC tag NoninterestExpense,https://www.sec.gov/Archives/edgar/data/19617/000162828025048859/
+JPM,FY2024YTD3,2024-09-30,noninterest_expense,USD bn,69.035,SEC tag NoninterestExpense,https://www.sec.gov/Archives/edgar/data/19617/000162828025048859/
+JPM,FY2024,2024-12-31,noninterest_expense,USD bn,91.797,SEC tag NoninterestExpense,https://www.sec.gov/Archives/edgar/data/19617/000162828026008131/
+JPM,FY2024Q4,2024-12-31,noninterest_expense,USD bn,22.762,"FY2024 minus FY2024YTD3, SEC tag NoninterestExpense",https://www.sec.gov/Archives/edgar/data/19617/000162828026008131/
+JPM,FY2025Q1,2025-03-31,noninterest_expense,USD bn,23.597,SEC tag NoninterestExpense,https://www.sec.gov/Archives/edgar/data/19617/000162828026029344/
+JPM,FY2025Q2,2025-06-30,noninterest_expense,USD bn,23.779,SEC tag NoninterestExpense,https://www.sec.gov/Archives/edgar/data/19617/000162828026054343/
+JPM,FY2025YTD2,2025-06-30,noninterest_expense,USD bn,47.376,SEC tag NoninterestExpense,https://www.sec.gov/Archives/edgar/data/19617/000162828026054343/
+JPM,FY2025Q3,2025-09-30,noninterest_expense,USD bn,24.281,SEC tag NoninterestExpense,https://www.sec.gov/Archives/edgar/data/19617/000162828026069523/
+JPM,FY2025YTD3,2025-09-30,noninterest_expense,USD bn,71.657,SEC tag NoninterestExpense,https://www.sec.gov/Archives/edgar/data/19617/000162828026069523/
+JPM,FY2025,2025-12-31,noninterest_expense,USD bn,95.64,SEC tag NoninterestExpense,https://www.sec.gov/Archives/edgar/data/19617/000162828026008131/
+JPM,FY2025Q4,2025-12-31,noninterest_expense,USD bn,23.983,"FY2025 minus FY2025YTD3, SEC tag NoninterestExpense",https://www.sec.gov/Archives/edgar/data/19617/000162828026008131/
+JPM,FY2026Q1,2026-03-31,noninterest_expense,USD bn,26.85,SEC tag NoninterestExpense,https://www.sec.gov/Archives/edgar/data/19617/000162828026029344/
+JPM,FY2026Q2,2026-06-30,noninterest_expense,USD bn,27.316,SEC tag NoninterestExpense,https://www.sec.gov/Archives/edgar/data/19617/000162828026054343/
+JPM,FY2026YTD2,2026-06-30,noninterest_expense,USD bn,54.166,SEC tag NoninterestExpense,https://www.sec.gov/Archives/edgar/data/19617/000162828026054343/
+JPM,FY2026Q3,2026-09-30,noninterest_expense,USD bn,27.295,SEC tag NoninterestExpense,https://www.sec.gov/Archives/edgar/data/19617/000162828026069523/
+JPM,FY2026YTD3,2026-09-30,noninterest_expense,USD bn,81.461,SEC tag NoninterestExpense,https://www.sec.gov/Archives/edgar/data/19617/000162828026069523/
+MSFT,FY2022Q3,2022-03-31,revenue,USD bn,49.36,SEC tag RevenueFromContractWithCustomerExcludingAssessedTax,https://www.sec.gov/Archives/edgar/data/789019/000095017023014423/
+MSFT,FY2023Q1,2022-09-30,revenue,USD bn,50.122,SEC tag RevenueFromContractWithCustomerExcludingAssessedTax,https://www.sec.gov/Archives/edgar/data/789019/000095017023054855/
+MSFT,FY2023Q2,2022-12-31,revenue,USD bn,52.747,SEC tag RevenueFromContractWithCustomerExcludingAssessedTax,https://www.sec.gov/Archives/edgar/data/789019/000095017024008814/
+MSFT,FY2023YTD2,2022-12-31,revenue,USD bn,102.869,SEC tag RevenueFromContractWithCustomerExcludingAssessedTax,https://www.sec.gov/Archives/edgar/data/789019/000095017024008814/
+MSFT,FY2023Q3,2023-03-31,revenue,USD bn,52.857,SEC tag RevenueFromContractWithCustomerExcludingAssessedTax,https://www.sec.gov/Archives/edgar/data/789019/000095017024048288/
+MSFT,FY2023YTD3,2023-03-31,revenue,USD bn,155.726,SEC tag RevenueFromContractWithCustomerExcludingAssessedTax,https://www.sec.gov/Archives/edgar/data/789019/000095017024048288/
+MSFT,FY2023,2023-06-30,revenue,USD bn,211.915,SEC tag RevenueFromContractWithCustomerExcludingAssessedTax,https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/
+MSFT,FY2023Q4,2023-06-30,revenue,USD bn,56.189,"FY2023 minus FY2023YTD3, SEC tag RevenueFromContractWithCustomerExcludingAssessedTax",https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/
+MSFT,FY2024Q1,2023-09-30,revenue,USD bn,56.517,SEC tag RevenueFromContractWithCustomerExcludingAssessedTax,https://www.sec.gov/Archives/edgar/data/789019/000095017024118967/
+MSFT,FY2024Q2,2023-12-31,revenue,USD bn,62.02,SEC tag RevenueFromContractWithCustomerExcludingAssessedTax,https://www.sec.gov/Archives/edgar/data/789019/000095017025010491/
+MSFT,FY2024YTD2,2023-12-31,revenue,USD bn,118.537,SEC tag RevenueFromContractWithCustomerExcludingAssessedTax,https://www.sec.gov/Archives/edgar/data/789019/000095017025010491/
+MSFT,FY2024Q3,2024-03-31,revenue,USD bn,61.858,SEC tag RevenueFromContractWithCustomerExcludingAssessedTax,https://www.sec.gov/Archives/edgar/data/789019/000095017025061046/
+MSFT,FY2024YTD3,2024-03-31,revenue,USD bn,180.395,SEC tag RevenueFromContractWithCustomerExcludingAssessedTax,https://www.sec.gov/Archives/edgar/data/789019/000095017025061046/
+MSFT,FY2024,2024-06-30,revenue,USD bn,245.122,SEC tag RevenueFromContractWithCustomerExcludingAssessedTax,https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/
+MSFT,FY2024Q4,2024-06-30,revenue,USD bn,64.727,"FY2024 minus FY2024YTD3, SEC tag RevenueFromContractWithCustomerExcludingAssessedTax",https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/
+MSFT,FY2025Q1,2024-09-30,revenue,USD bn,65.585,SEC tag RevenueFromContractWithCustomerExcludingAssessedTax,https://www.sec.gov/Archives/edgar/data/789019/000119312525256321/
+MSFT,FY2025Q2,2024-12-31,revenue,USD bn,69.632,SEC tag RevenueFromContractWithCustomerExcludingAssessedTax,https://www.sec.gov/Archives/edgar/data/789019/000119312526027207/
+MSFT,FY2025YTD2,2024-12-31,revenue,USD bn,135.217,SEC tag RevenueFromContractWithCustomerExcludingAssessedTax,https://www.sec.gov/Archives/edgar/data/789019/000119312526027207/
+MSFT,FY2025Q3,2025-03-31,revenue,USD bn,70.066,SEC tag RevenueFromContractWithCustomerExcludingAssessedTax,https://www.sec.gov/Archives/edgar/data/789019/000119312526191507/
+MSFT,FY2025YTD3,2025-03-31,revenue,USD bn,205.283,SEC tag RevenueFromContractWithCustomerExcludingAssessedTax,https://www.sec.gov/Archives/edgar/data/789019/000119312526191507/
+MSFT,FY2025,2025-06-30,revenue,USD bn,281.724,SEC tag RevenueFromContractWithCustomerExcludingAssessedTax,https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/
+MSFT,FY2025Q4,2025-06-30,revenue,USD bn,76.441,"FY2025 minus FY2025YTD3, SEC tag RevenueFromContractWithCustomerExcludingAssessedTax",https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/
+MSFT,FY2026Q1,2025-09-30,revenue,USD bn,77.673,SEC tag RevenueFromContractWithCustomerExcludingAssessedTax,https://www.sec.gov/Archives/edgar/data/789019/000119312526436133/
+MSFT,FY2026Q2,2025-12-31,revenue,USD bn,81.273,SEC tag RevenueFromContractWithCustomerExcludingAssessedTax,https://www.sec.gov/Archives/edgar/data/789019/000119312526027207/
+MSFT,FY2026YTD2,2025-12-31,revenue,USD bn,158.946,SEC tag RevenueFromContractWithCustomerExcludingAssessedTax,https://www.sec.gov/Archives/edgar/data/789019/000119312526027207/
+MSFT,FY2026Q3,2026-03-31,revenue,USD bn,82.886,SEC tag RevenueFromContractWithCustomerExcludingAssessedTax,https://www.sec.gov/Archives/edgar/data/789019/000119312526191507/
+MSFT,FY2026YTD3,2026-03-31,revenue,USD bn,241.832,SEC tag RevenueFromContractWithCustomerExcludingAssessedTax,https://www.sec.gov/Archives/edgar/data/789019/000119312526191507/
+MSFT,FY2026,2026-06-30,revenue,USD bn,331.839,SEC tag RevenueFromContractWithCustomerExcludingAssessedTax,https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/
+MSFT,FY2026Q4,2026-06-30,revenue,USD bn,90.007,"FY2026 minus FY2026YTD3, SEC tag RevenueFromContractWithCustomerExcludingAssessedTax",https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/
+MSFT,FY2027Q1,2026-09-30,revenue,USD bn,92.279,SEC tag RevenueFromContractWithCustomerExcludingAssessedTax,https://www.sec.gov/Archives/edgar/data/789019/000119312526436133/
+NVDA,FY2023Q2,2022-07-31,gross_profit,USD bn,2.915,SEC tag GrossProfit,https://www.sec.gov/Archives/edgar/data/1045810/000104581023000175/
+NVDA,FY2023YTD2,2022-07-31,gross_profit,USD bn,8.346,SEC tag GrossProfit,https://www.sec.gov/Archives/edgar/data/1045810/000104581023000175/
+NVDA,FY2023Q3,2022-10-30,gross_profit,USD bn,3.177,SEC tag GrossProfit,https://www.sec.gov/Archives/edgar/data/1045810/000104581023000227/
+NVDA,FY2023YTD3,2022-10-30,gross_profit,USD bn,11.523,SEC tag GrossProfit,https://www.sec.gov/Archives/edgar/data/1045810/000104581023000227/
+NVDA,FY2023,2023-01-29,gross_profit,USD bn,15.356,SEC tag GrossProfit,https://www.sec.gov/Archives/edgar/data/1045810/000104581025000023/
+NVDA,FY2023Q4,2023-01-29,gross_profit,USD bn,3.833,"FY2023 minus FY2023YTD3, SEC tag GrossProfit",https://www.sec.gov/Archives/edgar/data/1045810/000104581025000023/
+NVDA,FY2024Q1,2023-04-30,gross_profit,USD bn,4.648,SEC tag GrossProfit,https://www.sec.gov/Archives/edgar/data/1045810/000104581024000124/
+NVDA,FY2024Q2,2023-07-30,gross_profit,USD bn,9.462,SEC tag GrossProfit,https://www.sec.gov/Archives/edgar/data/1045810/000104581024000264/
+NVDA,FY2024YTD2,2023-07-30,gross_profit,USD bn,14.11,SEC tag GrossProfit,https://www.sec.gov/Archives/edgar/data/1045810/000104581024000264/
+NVDA,FY2024Q3,2023-10-29,gross_profit,USD bn,13.4,SEC tag GrossProfit,https://www.sec.gov/Archives/edgar/data/1045810/000104581024000316/
+NVDA,FY2024YTD3,2023-10-29,gross_profit,USD bn,27.51,SEC tag GrossProfit,https://www.sec.gov/Archives/edgar/data/1045810/000104581024000316/
+NVDA,FY2024,2024-01-28,gross_profit,USD bn,44.301,SEC tag GrossProfit,https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/
+NVDA,FY2024Q4,2024-01-28,gross_profit,USD bn,16.791,"FY2024 minus FY2024YTD3, SEC tag GrossProfit",https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/
+NVDA,FY2025Q1,2024-04-28,gross_profit,USD bn,20.406,SEC tag GrossProfit,https://www.sec.gov/Archives/edgar/data/1045810/000104581025000116/
+NVDA,FY2025Q2,2024-07-28,gross_profit,USD bn,22.574,SEC tag GrossProfit,https://www.sec.gov/Archives/edgar/data/1045810/000104581025000209/
+NVDA,FY2025YTD2,2024-07-28,gross_profit,USD bn,42.979,SEC tag GrossProfit,https://www.sec.gov/Archives/edgar/data/1045810/000104581025000209/
+NVDA,FY2025Q3,2024-10-27,gross_profit,USD bn,26.156,SEC tag GrossProfit,https://www.sec.gov/Archives/edgar/data/1045810/000104581025000230/
+NVDA,FY2025YTD3,2024-10-27,gross_profit,USD bn,69.135,SEC tag GrossProfit,https://www.sec.gov/Archives/edgar/data/1045810/000104581025000230/
+NVDA,FY2025,2025-01-26,gross_profit,USD bn,97.858,SEC tag GrossProfit,https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/
+NVDA,FY2025Q4,2025-01-26,gross_profit,USD bn,28.723,"FY2025 minus FY2025YTD3, SEC tag GrossProfit",https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/
+NVDA,FY2026Q1,2025-04-27,gross_profit,USD bn,26.668,SEC tag GrossProfit,https://www.sec.gov/Archives/edgar/data/1045810/000104581026000052/
+NVDA,FY2026Q2,2025-07-27,gross_profit,USD bn,33.853,SEC tag GrossProfit,https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/
+NVDA,FY2026YTD2,2025-07-27,gross_profit,USD bn,60.521,SEC tag GrossProfit,https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/
+NVDA,FY2026Q3,2025-10-26,gross_profit,USD bn,41.849,SEC tag GrossProfit,https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/
+NVDA,FY2026YTD3,2025-10-26,gross_profit,USD bn,102.37,SEC tag GrossProfit,https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/
+NVDA,FY2026,2026-01-25,gross_profit,USD bn,153.463,SEC tag GrossProfit,https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/
+NVDA,FY2026Q4,2026-01-25,gross_profit,USD bn,51.093,"FY2026 minus FY2026YTD3, SEC tag GrossProfit",https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/
+NVDA,FY2027Q1,2026-04-26,gross_profit,USD bn,61.157,SEC tag GrossProfit,https://www.sec.gov/Archives/edgar/data/1045810/000104581026000052/
+NVDA,FY2027Q2,2026-07-26,gross_profit,USD bn,72.142,SEC tag GrossProfit,https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/
+NVDA,FY2027YTD2,2026-07-26,gross_profit,USD bn,133.299,SEC tag GrossProfit,https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/
+NVDA,FY2027Q3,2026-10-25,gross_profit,USD bn,86.676,SEC tag GrossProfit,https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/
+NVDA,FY2027YTD3,2026-10-25,gross_profit,USD bn,219.976,SEC tag GrossProfit,https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/
+NVDA,FY2023Q2,2022-07-31,operating_expenses,USD bn,2.416,SEC tag OperatingExpenses,https://www.sec.gov/Archives/edgar/data/1045810/000104581023000175/
+NVDA,FY2023YTD2,2022-07-31,operating_expenses,USD bn,5.979,SEC tag OperatingExpenses,https://www.sec.gov/Archives/edgar/data/1045810/000104581023000175/
+NVDA,FY2023Q3,2022-10-30,operating_expenses,USD bn,2.576,SEC tag OperatingExpenses,https://www.sec.gov/Archives/edgar/data/1045810/000104581023000227/
+NVDA,FY2023YTD3,2022-10-30,operating_expenses,USD bn,8.555,SEC tag OperatingExpenses,https://www.sec.gov/Archives/edgar/data/1045810/000104581023000227/
+NVDA,FY2023,2023-01-29,operating_expenses,USD bn,11.132,SEC tag OperatingExpenses,https://www.sec.gov/Archives/edgar/data/1045810/000104581025000023/
+NVDA,FY2023Q4,2023-01-29,operating_expenses,USD bn,2.577,"FY2023 minus FY2023YTD3, SEC tag OperatingExpenses",https://www.sec.gov/Archives/edgar/data/1045810/000104581025000023/
+NVDA,FY2024Q1,2023-04-30,operating_expenses,USD bn,2.508,SEC tag OperatingExpenses,https://www.sec.gov/Archives/edgar/data/1045810/000104581024000124/
+NVDA,FY2024Q2,2023-07-30,operating_expenses,USD bn,2.662,SEC tag OperatingExpenses,https://www.sec.gov/Archives/edgar/data/1045810/000104581024000264/
+NVDA,FY2024YTD2,2023-07-30,operating_expenses,USD bn,5.169,SEC tag OperatingExpenses,https://www.sec.gov/Archives/edgar/data/1045810/000104581024000264/
+NVDA,FY2024Q3,2023-10-29,operating_expenses,USD bn,2.983,SEC tag OperatingExpenses,https://www.sec.gov/Archives/edgar/data/1045810/000104581024000316/
+NVDA,FY2024YTD3,2023-10-29,operating_expenses,USD bn,8.152,SEC tag OperatingExpenses,https://www.sec.gov/Archives/edgar/data/1045810/000104581024000316/
+NVDA,FY2024,2024-01-28,operating_expenses,USD bn,11.329,SEC tag OperatingExpenses,https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/
+NVDA,FY2024Q4,2024-01-28,operating_expenses,USD bn,3.177,"FY2024 minus FY2024YTD3, SEC tag OperatingExpenses",https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/
+NVDA,FY2025Q1,2024-04-28,operating_expenses,USD bn,3.497,SEC tag OperatingExpenses,https://www.sec.gov/Archives/edgar/data/1045810/000104581025000116/
+NVDA,FY2025Q2,2024-07-28,operating_expenses,USD bn,3.932,SEC tag OperatingExpenses,https://www.sec.gov/Archives/edgar/data/1045810/000104581025000209/
+NVDA,FY2025YTD2,2024-07-28,operating_expenses,USD bn,7.428,SEC tag OperatingExpenses,https://www.sec.gov/Archives/edgar/data/1045810/000104581025000209/
+NVDA,FY2025Q3,2024-10-27,operating_expenses,USD bn,4.287,SEC tag OperatingExpenses,https://www.sec.gov/Archives/edgar/data/1045810/000104581025000230/
+NVDA,FY2025YTD3,2024-10-27,operating_expenses,USD bn,11.716,SEC tag OperatingExpenses,https://www.sec.gov/Archives/edgar/data/1045810/000104581025000230/
+NVDA,FY2025,2025-01-26,operating_expenses,USD bn,16.405,SEC tag OperatingExpenses,https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/
+NVDA,FY2025Q4,2025-01-26,operating_expenses,USD bn,4.689,"FY2025 minus FY2025YTD3, SEC tag OperatingExpenses",https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/
+NVDA,FY2026Q1,2025-04-27,operating_expenses,USD bn,5.03,SEC tag OperatingExpenses,https://www.sec.gov/Archives/edgar/data/1045810/000104581026000052/
+NVDA,FY2026Q2,2025-07-27,operating_expenses,USD bn,5.413,SEC tag OperatingExpenses,https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/
+NVDA,FY2026YTD2,2025-07-27,operating_expenses,USD bn,10.443,SEC tag OperatingExpenses,https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/
+NVDA,FY2026Q3,2025-10-26,operating_expenses,USD bn,5.839,SEC tag OperatingExpenses,https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/
+NVDA,FY2026YTD3,2025-10-26,operating_expenses,USD bn,16.282,SEC tag OperatingExpenses,https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/
+NVDA,FY2026,2026-01-25,operating_expenses,USD bn,23.076,SEC tag OperatingExpenses,https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/
+NVDA,FY2026Q4,2026-01-25,operating_expenses,USD bn,6.794,"FY2026 minus FY2026YTD3, SEC tag OperatingExpenses",https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/
+NVDA,FY2027Q1,2026-04-26,operating_expenses,USD bn,7.621,SEC tag OperatingExpenses,https://www.sec.gov/Archives/edgar/data/1045810/000104581026000052/
+NVDA,FY2027Q2,2026-07-26,operating_expenses,USD bn,8.408,SEC tag OperatingExpenses,https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/
+NVDA,FY2027YTD2,2026-07-26,operating_expenses,USD bn,16.029,SEC tag OperatingExpenses,https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/
+NVDA,FY2027Q3,2026-10-25,operating_expenses,USD bn,9.156,SEC tag OperatingExpenses,https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/
+NVDA,FY2027YTD3,2026-10-25,operating_expenses,USD bn,25.185,SEC tag OperatingExpenses,https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/
+NVDA,FY2023Q2,2022-07-31,revenue,USD bn,6.704,SEC tag Revenues,https://www.sec.gov/Archives/edgar/data/1045810/000104581023000175/
+NVDA,FY2023YTD2,2022-07-31,revenue,USD bn,14.992,SEC tag Revenues,https://www.sec.gov/Archives/edgar/data/1045810/000104581023000175/
+NVDA,FY2023Q3,2022-10-30,revenue,USD bn,5.931,SEC tag Revenues,https://www.sec.gov/Archives/edgar/data/1045810/000104581023000227/
+NVDA,FY2023YTD3,2022-10-30,revenue,USD bn,20.923,SEC tag Revenues,https://www.sec.gov/Archives/edgar/data/1045810/000104581023000227/
+NVDA,FY2023,2023-01-29,revenue,USD bn,26.974,SEC tag Revenues,https://www.sec.gov/Archives/edgar/data/1045810/000104581025000023/
+NVDA,FY2023Q4,2023-01-29,revenue,USD bn,6.051,"FY2023 minus FY2023YTD3, SEC tag Revenues",https://www.sec.gov/Archives/edgar/data/1045810/000104581025000023/
+NVDA,FY2024Q1,2023-04-30,revenue,USD bn,7.192,SEC tag Revenues,https://www.sec.gov/Archives/edgar/data/1045810/000104581024000124/
+NVDA,FY2024Q2,2023-07-30,revenue,USD bn,13.507,SEC tag Revenues,https://www.sec.gov/Archives/edgar/data/1045810/000104581024000264/
+NVDA,FY2024YTD2,2023-07-30,revenue,USD bn,20.699,SEC tag Revenues,https://www.sec.gov/Archives/edgar/data/1045810/000104581024000264/
+NVDA,FY2024Q3,2023-10-29,revenue,USD bn,18.12,SEC tag Revenues,https://www.sec.gov/Archives/edgar/data/1045810/000104581024000316/
+NVDA,FY2024YTD3,2023-10-29,revenue,USD bn,38.819,SEC tag Revenues,https://www.sec.gov/Archives/edgar/data/1045810/000104581024000316/
+NVDA,FY2024,2024-01-28,revenue,USD bn,60.922,SEC tag Revenues,https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/
+NVDA,FY2024Q4,2024-01-28,revenue,USD bn,22.103,"FY2024 minus FY2024YTD3, SEC tag Revenues",https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/
+NVDA,FY2025Q1,2024-04-28,revenue,USD bn,26.044,SEC tag Revenues,https://www.sec.gov/Archives/edgar/data/1045810/000104581025000116/
+NVDA,FY2025Q2,2024-07-28,revenue,USD bn,30.04,SEC tag Revenues,https://www.sec.gov/Archives/edgar/data/1045810/000104581025000209/
+NVDA,FY2025YTD2,2024-07-28,revenue,USD bn,56.084,SEC tag Revenues,https://www.sec.gov/Archives/edgar/data/1045810/000104581025000209/
+NVDA,FY2025Q3,2024-10-27,revenue,USD bn,35.082,SEC tag Revenues,https://www.sec.gov/Archives/edgar/data/1045810/000104581025000230/
+NVDA,FY2025YTD3,2024-10-27,revenue,USD bn,91.166,SEC tag Revenues,https://www.sec.gov/Archives/edgar/data/1045810/000104581025000230/
+NVDA,FY2025,2025-01-26,revenue,USD bn,130.497,SEC tag Revenues,https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/
+NVDA,FY2025Q4,2025-01-26,revenue,USD bn,39.331,"FY2025 minus FY2025YTD3, SEC tag Revenues",https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/
+NVDA,FY2026Q1,2025-04-27,revenue,USD bn,44.062,SEC tag Revenues,https://www.sec.gov/Archives/edgar/data/1045810/000104581026000052/
+NVDA,FY2026Q2,2025-07-27,revenue,USD bn,46.743,SEC tag Revenues,https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/
+NVDA,FY2026YTD2,2025-07-27,revenue,USD bn,90.805,SEC tag Revenues,https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/
+NVDA,FY2026Q3,2025-10-26,revenue,USD bn,57.006,SEC tag Revenues,https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/
+NVDA,FY2026YTD3,2025-10-26,revenue,USD bn,147.811,SEC tag Revenues,https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/
+NVDA,FY2026,2026-01-25,revenue,USD bn,215.938,SEC tag Revenues,https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/
+NVDA,FY2026Q4,2026-01-25,revenue,USD bn,68.127,"FY2026 minus FY2026YTD3, SEC tag Revenues",https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/
+NVDA,FY2027Q1,2026-04-26,revenue,USD bn,81.615,SEC tag Revenues,https://www.sec.gov/Archives/edgar/data/1045810/000104581026000052/
+NVDA,FY2027Q2,2026-07-26,revenue,USD bn,96.221,SEC tag Revenues,https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/
+NVDA,FY2027YTD2,2026-07-26,revenue,USD bn,177.837,SEC tag Revenues,https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/
+NVDA,FY2027Q3,2026-10-25,revenue,USD bn,115.844,SEC tag Revenues,https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/
+NVDA,FY2027YTD3,2026-10-25,revenue,USD bn,293.681,SEC tag Revenues,https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/

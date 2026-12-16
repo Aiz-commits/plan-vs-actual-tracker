@@ -1,0 +1,163 @@
+ticker,period,metric,unit,value,method,source_url
+AWK,FY2025,adjusted_eps,USD/share,5.74,company release,https://www.sec.gov/Archives/edgar/data/1410636/000141063626000035/ex991-12312025q4pressrelea.htm
+AWK,FY2025,capital_investment,USD bn,3.2,company release,https://www.sec.gov/Archives/edgar/data/1410636/000141063626000035/ex991-12312025q4pressrelea.htm
+AWK,FY2025Q1,adjusted_eps_2026_basis,USD/share,1.02,company release,https://www.sec.gov/Archives/edgar/data/1410636/000141063626000064/ex991-3312026q1pressrelease.htm
+AWK,FY2025Q2,adjusted_eps_2026_basis,USD/share,1.49,company release,https://www.sec.gov/Archives/edgar/data/1410636/000141063626000121/ex991-6302026q2pressrelease.htm
+AWK,FY2025Q3,adjusted_eps_2026_basis,USD/share,1.89,company release,https://www.sec.gov/Archives/edgar/data/1410636/000141063626000150/ex991-9302026q3pressrelease.htm
+AWK,FY2025Q4,adjusted_eps_2026_basis,USD/share,1.24,company release,https://www.sec.gov/Archives/edgar/data/1410636/000141063626000035/ex991-12312025q4pressrelea.htm
+AWK,FY2026Q1,adjusted_eps,USD/share,1.01,company release,https://www.sec.gov/Archives/edgar/data/1410636/000141063626000064/ex991-3312026q1pressrelease.htm
+AWK,FY2026Q1,capital_investment,USD bn,0.652,company release,https://www.sec.gov/Archives/edgar/data/1410636/000141063626000064/ex991-3312026q1pressrelease.htm
+AWK,FY2026Q2,adjusted_eps,USD/share,1.61,company release,https://www.sec.gov/Archives/edgar/data/1410636/000141063626000121/ex991-6302026q2pressrelease.htm
+AWK,FY2026Q3,adjusted_eps,USD/share,2.0,company release,https://www.sec.gov/Archives/edgar/data/1410636/000141063626000150/ex991-9302026q3pressrelease.htm
+AWK,FY2026YTD2,capital_investment,USD bn,1.8,company release,https://www.sec.gov/Archives/edgar/data/1410636/000141063626000121/ex991-6302026q2pressrelease.htm
+AWK,FY2026YTD3,adjusted_eps,USD/share,4.63,company release,https://www.sec.gov/Archives/edgar/data/1410636/000141063626000150/ex991-9302026q3pressrelease.htm
+AWK,FY2026YTD3,capital_investment,USD bn,2.8,company release,https://www.sec.gov/Archives/edgar/data/1410636/000141063626000150/ex991-9302026q3pressrelease.htm
+JPM,FY2025,adjusted_expense,USD bn,95.279,sum of quarters,https://www.sec.gov/Archives/edgar/data/19617/000162828026008131/
+JPM,FY2025,net_interest_income,USD bn,95.868,sum of quarters,https://www.sec.gov/Archives/edgar/data/19617/000162828026001902/a4q25erfex992supplement.htm
+JPM,FY2025Q1,adjusted_expense,USD bn,23.476,SEC NoninterestExpense minus legal expense in release,https://www.sec.gov/Archives/edgar/data/19617/000162828026029344/
+JPM,FY2025Q1,net_interest_income,USD bn,23.375,company release,https://www.sec.gov/Archives/edgar/data/19617/000162828026001902/a4q25erfex992supplement.htm
+JPM,FY2025Q2,adjusted_expense,USD bn,23.661,SEC NoninterestExpense minus legal expense in release,https://www.sec.gov/Archives/edgar/data/19617/000162828026054343/
+JPM,FY2025Q2,net_interest_income,USD bn,23.314,company release,https://www.sec.gov/Archives/edgar/data/19617/000162828026001902/a4q25erfex992supplement.htm
+JPM,FY2025Q3,adjusted_expense,USD bn,24.219,SEC NoninterestExpense minus legal expense in release,https://www.sec.gov/Archives/edgar/data/19617/000162828026069523/
+JPM,FY2025Q3,net_interest_income,USD bn,24.071,company release,https://www.sec.gov/Archives/edgar/data/19617/000162828026001902/a4q25erfex992supplement.htm
+JPM,FY2025Q4,adjusted_expense,USD bn,23.923,SEC NoninterestExpense minus legal expense in release,https://www.sec.gov/Archives/edgar/data/19617/000162828026008131/
+JPM,FY2025Q4,net_interest_income,USD bn,25.108,company release,https://www.sec.gov/Archives/edgar/data/19617/000162828026001902/a4q25erfex992supplement.htm
+JPM,FY2026Q1,adjusted_expense,USD bn,26.627,SEC NoninterestExpense minus legal expense in release,https://www.sec.gov/Archives/edgar/data/19617/000162828026029344/
+JPM,FY2026Q1,net_interest_income,USD bn,25.479,company release,https://www.sec.gov/Archives/edgar/data/19617/000162828026065582/a3q26erfex992supplement.htm
+JPM,FY2026Q2,adjusted_expense,USD bn,27.2,SEC NoninterestExpense minus legal expense in release,https://www.sec.gov/Archives/edgar/data/19617/000162828026054343/
+JPM,FY2026Q2,net_interest_income,USD bn,25.622,company release,https://www.sec.gov/Archives/edgar/data/19617/000162828026065582/a3q26erfex992supplement.htm
+JPM,FY2026Q3,adjusted_expense,USD bn,27.232,SEC NoninterestExpense minus legal expense in release,https://www.sec.gov/Archives/edgar/data/19617/000162828026069523/
+JPM,FY2026Q3,net_interest_income,USD bn,27.145,company release,https://www.sec.gov/Archives/edgar/data/19617/000162828026065582/a3q26erfex992supplement.htm
+JPM,FY2026YTD3,adjusted_expense,USD bn,81.059,sum of quarters,https://www.sec.gov/Archives/edgar/data/19617/000162828026069523/
+JPM,FY2026YTD3,net_interest_income,USD bn,78.246,sum of quarters,https://www.sec.gov/Archives/edgar/data/19617/000162828026065582/a3q26erfex992supplement.htm
+MSFT,FY2022Q3,revenue,USD bn,49.36,SEC tag RevenueFromContractWithCustomerExcludingAssessedTax,https://www.sec.gov/Archives/edgar/data/789019/000095017023014423/
+MSFT,FY2023,revenue,USD bn,211.915,SEC tag RevenueFromContractWithCustomerExcludingAssessedTax,https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/
+MSFT,FY2023Q1,revenue,USD bn,50.122,SEC tag RevenueFromContractWithCustomerExcludingAssessedTax,https://www.sec.gov/Archives/edgar/data/789019/000095017023054855/
+MSFT,FY2023Q2,revenue,USD bn,52.747,SEC tag RevenueFromContractWithCustomerExcludingAssessedTax,https://www.sec.gov/Archives/edgar/data/789019/000095017024008814/
+MSFT,FY2023Q3,revenue,USD bn,52.857,SEC tag RevenueFromContractWithCustomerExcludingAssessedTax,https://www.sec.gov/Archives/edgar/data/789019/000095017024048288/
+MSFT,FY2023Q4,revenue,USD bn,56.189,"FY2023 minus FY2023YTD3, SEC tag RevenueFromContractWithCustomerExcludingAssessedTax",https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/
+MSFT,FY2023YTD2,revenue,USD bn,102.869,SEC tag RevenueFromContractWithCustomerExcludingAssessedTax,https://www.sec.gov/Archives/edgar/data/789019/000095017024008814/
+MSFT,FY2023YTD3,revenue,USD bn,155.726,SEC tag RevenueFromContractWithCustomerExcludingAssessedTax,https://www.sec.gov/Archives/edgar/data/789019/000095017024048288/
+MSFT,FY2024,revenue,USD bn,245.122,SEC tag RevenueFromContractWithCustomerExcludingAssessedTax,https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/
+MSFT,FY2024Q1,revenue,USD bn,56.517,SEC tag RevenueFromContractWithCustomerExcludingAssessedTax,https://www.sec.gov/Archives/edgar/data/789019/000095017024118967/
+MSFT,FY2024Q2,revenue,USD bn,62.02,SEC tag RevenueFromContractWithCustomerExcludingAssessedTax,https://www.sec.gov/Archives/edgar/data/789019/000095017025010491/
+MSFT,FY2024Q3,revenue,USD bn,61.858,SEC tag RevenueFromContractWithCustomerExcludingAssessedTax,https://www.sec.gov/Archives/edgar/data/789019/000095017025061046/
+MSFT,FY2024Q4,revenue,USD bn,64.727,"FY2024 minus FY2024YTD3, SEC tag RevenueFromContractWithCustomerExcludingAssessedTax",https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/
+MSFT,FY2024YTD2,revenue,USD bn,118.537,SEC tag RevenueFromContractWithCustomerExcludingAssessedTax,https://www.sec.gov/Archives/edgar/data/789019/000095017025010491/
+MSFT,FY2024YTD3,revenue,USD bn,180.395,SEC tag RevenueFromContractWithCustomerExcludingAssessedTax,https://www.sec.gov/Archives/edgar/data/789019/000095017025061046/
+MSFT,FY2025,revenue,USD bn,281.724,SEC tag RevenueFromContractWithCustomerExcludingAssessedTax,https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/
+MSFT,FY2025Q1,revenue,USD bn,65.585,SEC tag RevenueFromContractWithCustomerExcludingAssessedTax,https://www.sec.gov/Archives/edgar/data/789019/000119312525256321/
+MSFT,FY2025Q2,revenue,USD bn,69.632,SEC tag RevenueFromContractWithCustomerExcludingAssessedTax,https://www.sec.gov/Archives/edgar/data/789019/000119312526027207/
+MSFT,FY2025Q3,revenue,USD bn,70.066,SEC tag RevenueFromContractWithCustomerExcludingAssessedTax,https://www.sec.gov/Archives/edgar/data/789019/000119312526191507/
+MSFT,FY2025Q4,revenue,USD bn,76.441,"FY2025 minus FY2025YTD3, SEC tag RevenueFromContractWithCustomerExcludingAssessedTax",https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/
+MSFT,FY2025YTD2,revenue,USD bn,135.217,SEC tag RevenueFromContractWithCustomerExcludingAssessedTax,https://www.sec.gov/Archives/edgar/data/789019/000119312526027207/
+MSFT,FY2025YTD3,revenue,USD bn,205.283,SEC tag RevenueFromContractWithCustomerExcludingAssessedTax,https://www.sec.gov/Archives/edgar/data/789019/000119312526191507/
+MSFT,FY2026,revenue,USD bn,331.839,SEC tag RevenueFromContractWithCustomerExcludingAssessedTax,https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/
+MSFT,FY2026Q1,azure_growth_cc,%,39.0,company release,https://www.sec.gov/Archives/edgar/data/789019/000119312525256310/msft-ex99_1.htm
+MSFT,FY2026Q1,revenue,USD bn,77.673,SEC tag RevenueFromContractWithCustomerExcludingAssessedTax,https://www.sec.gov/Archives/edgar/data/789019/000119312526436133/
+MSFT,FY2026Q2,azure_growth_cc,%,38.0,company release,https://www.sec.gov/Archives/edgar/data/789019/000119312526027198/msft-ex99_1.htm
+MSFT,FY2026Q2,revenue,USD bn,81.273,SEC tag RevenueFromContractWithCustomerExcludingAssessedTax,https://www.sec.gov/Archives/edgar/data/789019/000119312526027207/
+MSFT,FY2026Q3,azure_growth_cc,%,39.0,company release,https://www.sec.gov/Archives/edgar/data/789019/000119312526191457/msft-ex99_1.htm
+MSFT,FY2026Q3,revenue,USD bn,82.886,SEC tag RevenueFromContractWithCustomerExcludingAssessedTax,https://www.sec.gov/Archives/edgar/data/789019/000119312526191507/
+MSFT,FY2026Q4,azure_growth_cc,%,43.0,company release,https://www.sec.gov/Archives/edgar/data/789019/000119312526323632/msft-ex99_1.htm
+MSFT,FY2026Q4,revenue,USD bn,90.007,"FY2026 minus FY2026YTD3, SEC tag RevenueFromContractWithCustomerExcludingAssessedTax",https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/
+MSFT,FY2026YTD2,revenue,USD bn,158.946,SEC tag RevenueFromContractWithCustomerExcludingAssessedTax,https://www.sec.gov/Archives/edgar/data/789019/000119312526027207/
+MSFT,FY2026YTD3,revenue,USD bn,241.832,SEC tag RevenueFromContractWithCustomerExcludingAssessedTax,https://www.sec.gov/Archives/edgar/data/789019/000119312526191507/
+MSFT,FY2027Q1,azure_growth_cc,%,48.0,company release,https://www.sec.gov/Archives/edgar/data/789019/000119312526436122/msft-ex99_1.htm
+MSFT,FY2027Q1,revenue,USD bn,92.279,SEC tag RevenueFromContractWithCustomerExcludingAssessedTax,https://www.sec.gov/Archives/edgar/data/789019/000119312526436133/
+NVDA,FY2023,gross_margin,%,56.93,"gross profit / revenue, SEC tags",https://www.sec.gov/Archives/edgar/data/1045810/000104581025000023/
+NVDA,FY2023,operating_expenses,USD bn,11.132,SEC tag OperatingExpenses,https://www.sec.gov/Archives/edgar/data/1045810/000104581025000023/
+NVDA,FY2023,revenue,USD bn,26.974,SEC tag Revenues,https://www.sec.gov/Archives/edgar/data/1045810/000104581025000023/
+NVDA,FY2023Q2,gross_margin,%,43.48,"gross profit / revenue, SEC tags",https://www.sec.gov/Archives/edgar/data/1045810/000104581023000175/
+NVDA,FY2023Q2,operating_expenses,USD bn,2.416,SEC tag OperatingExpenses,https://www.sec.gov/Archives/edgar/data/1045810/000104581023000175/
+NVDA,FY2023Q2,revenue,USD bn,6.704,SEC tag Revenues,https://www.sec.gov/Archives/edgar/data/1045810/000104581023000175/
+NVDA,FY2023Q3,gross_margin,%,53.57,"gross profit / revenue, SEC tags",https://www.sec.gov/Archives/edgar/data/1045810/000104581023000227/
+NVDA,FY2023Q3,operating_expenses,USD bn,2.576,SEC tag OperatingExpenses,https://www.sec.gov/Archives/edgar/data/1045810/000104581023000227/
+NVDA,FY2023Q3,revenue,USD bn,5.931,SEC tag Revenues,https://www.sec.gov/Archives/edgar/data/1045810/000104581023000227/
+NVDA,FY2023Q4,gross_margin,%,63.34,"gross profit / revenue, SEC tags",https://www.sec.gov/Archives/edgar/data/1045810/000104581025000023/
+NVDA,FY2023Q4,operating_expenses,USD bn,2.577,"FY2023 minus FY2023YTD3, SEC tag OperatingExpenses",https://www.sec.gov/Archives/edgar/data/1045810/000104581025000023/
+NVDA,FY2023Q4,revenue,USD bn,6.051,"FY2023 minus FY2023YTD3, SEC tag Revenues",https://www.sec.gov/Archives/edgar/data/1045810/000104581025000023/
+NVDA,FY2023YTD2,gross_margin,%,55.67,"gross profit / revenue, SEC tags",https://www.sec.gov/Archives/edgar/data/1045810/000104581023000175/
+NVDA,FY2023YTD2,operating_expenses,USD bn,5.979,SEC tag OperatingExpenses,https://www.sec.gov/Archives/edgar/data/1045810/000104581023000175/
+NVDA,FY2023YTD2,revenue,USD bn,14.992,SEC tag Revenues,https://www.sec.gov/Archives/edgar/data/1045810/000104581023000175/
+NVDA,FY2023YTD3,gross_margin,%,55.07,"gross profit / revenue, SEC tags",https://www.sec.gov/Archives/edgar/data/1045810/000104581023000227/
+NVDA,FY2023YTD3,operating_expenses,USD bn,8.555,SEC tag OperatingExpenses,https://www.sec.gov/Archives/edgar/data/1045810/000104581023000227/
+NVDA,FY2023YTD3,revenue,USD bn,20.923,SEC tag Revenues,https://www.sec.gov/Archives/edgar/data/1045810/000104581023000227/
+NVDA,FY2024,gross_margin,%,72.72,"gross profit / revenue, SEC tags",https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/
+NVDA,FY2024,operating_expenses,USD bn,11.329,SEC tag OperatingExpenses,https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/
+NVDA,FY2024,revenue,USD bn,60.922,SEC tag Revenues,https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/
+NVDA,FY2024Q1,gross_margin,%,64.63,"gross profit / revenue, SEC tags",https://www.sec.gov/Archives/edgar/data/1045810/000104581024000124/
+NVDA,FY2024Q1,operating_expenses,USD bn,2.508,SEC tag OperatingExpenses,https://www.sec.gov/Archives/edgar/data/1045810/000104581024000124/
+NVDA,FY2024Q1,revenue,USD bn,7.192,SEC tag Revenues,https://www.sec.gov/Archives/edgar/data/1045810/000104581024000124/
+NVDA,FY2024Q2,gross_margin,%,70.05,"gross profit / revenue, SEC tags",https://www.sec.gov/Archives/edgar/data/1045810/000104581024000264/
+NVDA,FY2024Q2,operating_expenses,USD bn,2.662,SEC tag OperatingExpenses,https://www.sec.gov/Archives/edgar/data/1045810/000104581024000264/
+NVDA,FY2024Q2,revenue,USD bn,13.507,SEC tag Revenues,https://www.sec.gov/Archives/edgar/data/1045810/000104581024000264/
+NVDA,FY2024Q3,gross_margin,%,73.95,"gross profit / revenue, SEC tags",https://www.sec.gov/Archives/edgar/data/1045810/000104581024000316/
+NVDA,FY2024Q3,operating_expenses,USD bn,2.983,SEC tag OperatingExpenses,https://www.sec.gov/Archives/edgar/data/1045810/000104581024000316/
+NVDA,FY2024Q3,revenue,USD bn,18.12,SEC tag Revenues,https://www.sec.gov/Archives/edgar/data/1045810/000104581024000316/
+NVDA,FY2024Q4,gross_margin,%,75.97,"gross profit / revenue, SEC tags",https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/
+NVDA,FY2024Q4,operating_expenses,USD bn,3.177,"FY2024 minus FY2024YTD3, SEC tag OperatingExpenses",https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/
+NVDA,FY2024Q4,revenue,USD bn,22.103,"FY2024 minus FY2024YTD3, SEC tag Revenues",https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/
+NVDA,FY2024YTD2,gross_margin,%,68.17,"gross profit / revenue, SEC tags",https://www.sec.gov/Archives/edgar/data/1045810/000104581024000264/
+NVDA,FY2024YTD2,operating_expenses,USD bn,5.169,SEC tag OperatingExpenses,https://www.sec.gov/Archives/edgar/data/1045810/000104581024000264/
+NVDA,FY2024YTD2,revenue,USD bn,20.699,SEC tag Revenues,https://www.sec.gov/Archives/edgar/data/1045810/000104581024000264/
+NVDA,FY2024YTD3,gross_margin,%,70.87,"gross profit / revenue, SEC tags",https://www.sec.gov/Archives/edgar/data/1045810/000104581024000316/
+NVDA,FY2024YTD3,operating_expenses,USD bn,8.152,SEC tag OperatingExpenses,https://www.sec.gov/Archives/edgar/data/1045810/000104581024000316/
+NVDA,FY2024YTD3,revenue,USD bn,38.819,SEC tag Revenues,https://www.sec.gov/Archives/edgar/data/1045810/000104581024000316/
+NVDA,FY2025,gross_margin,%,74.99,"gross profit / revenue, SEC tags",https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/
+NVDA,FY2025,operating_expenses,USD bn,16.405,SEC tag OperatingExpenses,https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/
+NVDA,FY2025,revenue,USD bn,130.497,SEC tag Revenues,https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/
+NVDA,FY2025Q1,gross_margin,%,78.35,"gross profit / revenue, SEC tags",https://www.sec.gov/Archives/edgar/data/1045810/000104581025000116/
+NVDA,FY2025Q1,operating_expenses,USD bn,3.497,SEC tag OperatingExpenses,https://www.sec.gov/Archives/edgar/data/1045810/000104581025000116/
+NVDA,FY2025Q1,revenue,USD bn,26.044,SEC tag Revenues,https://www.sec.gov/Archives/edgar/data/1045810/000104581025000116/
+NVDA,FY2025Q2,gross_margin,%,75.15,"gross profit / revenue, SEC tags",https://www.sec.gov/Archives/edgar/data/1045810/000104581025000209/
+NVDA,FY2025Q2,operating_expenses,USD bn,3.932,SEC tag OperatingExpenses,https://www.sec.gov/Archives/edgar/data/1045810/000104581025000209/
+NVDA,FY2025Q2,revenue,USD bn,30.04,SEC tag Revenues,https://www.sec.gov/Archives/edgar/data/1045810/000104581025000209/
+NVDA,FY2025Q3,gross_margin,%,74.56,"gross profit / revenue, SEC tags",https://www.sec.gov/Archives/edgar/data/1045810/000104581025000230/
+NVDA,FY2025Q3,operating_expenses,USD bn,4.287,SEC tag OperatingExpenses,https://www.sec.gov/Archives/edgar/data/1045810/000104581025000230/
+NVDA,FY2025Q3,revenue,USD bn,35.082,SEC tag Revenues,https://www.sec.gov/Archives/edgar/data/1045810/000104581025000230/
+NVDA,FY2025Q4,gross_margin,%,73.03,"gross profit / revenue, SEC tags",https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/
+NVDA,FY2025Q4,operating_expenses,USD bn,4.689,"FY2025 minus FY2025YTD3, SEC tag OperatingExpenses",https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/
+NVDA,FY2025Q4,revenue,USD bn,39.331,"FY2025 minus FY2025YTD3, SEC tag Revenues",https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/
+NVDA,FY2025YTD2,gross_margin,%,76.63,"gross profit / revenue, SEC tags",https://www.sec.gov/Archives/edgar/data/1045810/000104581025000209/
+NVDA,FY2025YTD2,operating_expenses,USD bn,7.428,SEC tag OperatingExpenses,https://www.sec.gov/Archives/edgar/data/1045810/000104581025000209/
+NVDA,FY2025YTD2,revenue,USD bn,56.084,SEC tag Revenues,https://www.sec.gov/Archives/edgar/data/1045810/000104581025000209/
+NVDA,FY2025YTD3,gross_margin,%,75.83,"gross profit / revenue, SEC tags",https://www.sec.gov/Archives/edgar/data/1045810/000104581025000230/
+NVDA,FY2025YTD3,operating_expenses,USD bn,11.716,SEC tag OperatingExpenses,https://www.sec.gov/Archives/edgar/data/1045810/000104581025000230/
+NVDA,FY2025YTD3,revenue,USD bn,91.166,SEC tag Revenues,https://www.sec.gov/Archives/edgar/data/1045810/000104581025000230/
+NVDA,FY2026,gross_margin,%,71.07,"gross profit / revenue, SEC tags",https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/
+NVDA,FY2026,operating_expenses,USD bn,23.076,SEC tag OperatingExpenses,https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/
+NVDA,FY2026,revenue,USD bn,215.938,SEC tag Revenues,https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/
+NVDA,FY2026Q1,gross_margin,%,60.52,"gross profit / revenue, SEC tags",https://www.sec.gov/Archives/edgar/data/1045810/000104581026000052/
+NVDA,FY2026Q1,operating_expenses,USD bn,5.03,SEC tag OperatingExpenses,https://www.sec.gov/Archives/edgar/data/1045810/000104581026000052/
+NVDA,FY2026Q1,revenue,USD bn,44.062,SEC tag Revenues,https://www.sec.gov/Archives/edgar/data/1045810/000104581026000052/
+NVDA,FY2026Q2,gross_margin,%,72.42,"gross profit / revenue, SEC tags",https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/
+NVDA,FY2026Q2,operating_expenses,USD bn,5.413,SEC tag OperatingExpenses,https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/
+NVDA,FY2026Q2,revenue,USD bn,46.743,SEC tag Revenues,https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/
+NVDA,FY2026Q3,gross_margin,%,73.41,"gross profit / revenue, SEC tags",https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/
+NVDA,FY2026Q3,operating_expenses,USD bn,5.839,SEC tag OperatingExpenses,https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/
+NVDA,FY2026Q3,revenue,USD bn,57.006,SEC tag Revenues,https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/
+NVDA,FY2026Q4,gross_margin,%,75.0,"gross profit / revenue, SEC tags",https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/
+NVDA,FY2026Q4,operating_expenses,USD bn,6.794,"FY2026 minus FY2026YTD3, SEC tag OperatingExpenses",https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/
+NVDA,FY2026Q4,revenue,USD bn,68.127,"FY2026 minus FY2026YTD3, SEC tag Revenues",https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/
+NVDA,FY2026YTD2,gross_margin,%,66.65,"gross profit / revenue, SEC tags",https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/
+NVDA,FY2026YTD2,operating_expenses,USD bn,10.443,SEC tag OperatingExpenses,https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/
+NVDA,FY2026YTD2,revenue,USD bn,90.805,SEC tag Revenues,https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/
+NVDA,FY2026YTD3,gross_margin,%,69.26,"gross profit / revenue, SEC tags",https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/
+NVDA,FY2026YTD3,operating_expenses,USD bn,16.282,SEC tag OperatingExpenses,https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/
+NVDA,FY2026YTD3,revenue,USD bn,147.811,SEC tag Revenues,https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/
+NVDA,FY2027Q1,gross_margin,%,74.93,"gross profit / revenue, SEC tags",https://www.sec.gov/Archives/edgar/data/1045810/000104581026000052/
+NVDA,FY2027Q1,operating_expenses,USD bn,7.621,SEC tag OperatingExpenses,https://www.sec.gov/Archives/edgar/data/1045810/000104581026000052/
+NVDA,FY2027Q1,revenue,USD bn,81.615,SEC tag Revenues,https://www.sec.gov/Archives/edgar/data/1045810/000104581026000052/
+NVDA,FY2027Q2,gross_margin,%,74.98,"gross profit / revenue, SEC tags",https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/
+NVDA,FY2027Q2,operating_expenses,USD bn,8.408,SEC tag OperatingExpenses,https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/
+NVDA,FY2027Q2,revenue,USD bn,96.221,SEC tag Revenues,https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/
+NVDA,FY2027Q3,gross_margin,%,74.82,"gross profit / revenue, SEC tags",https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/
+NVDA,FY2027Q3,operating_expenses,USD bn,9.156,SEC tag OperatingExpenses,https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/
+NVDA,FY2027Q3,revenue,USD bn,115.844,SEC tag Revenues,https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/
+NVDA,FY2027YTD2,gross_margin,%,74.96,"gross profit / revenue, SEC tags",https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/
+NVDA,FY2027YTD2,operating_expenses,USD bn,16.029,SEC tag OperatingExpenses,https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/
+NVDA,FY2027YTD2,revenue,USD bn,177.837,SEC tag Revenues,https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/
+NVDA,FY2027YTD3,gross_margin,%,74.9,"gross profit / revenue, SEC tags",https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/
+NVDA,FY2027YTD3,operating_expenses,USD bn,25.185,SEC tag OperatingExpenses,https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/
+NVDA,FY2027YTD3,revenue,USD bn,293.681,SEC tag Revenues,https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/

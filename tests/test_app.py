@@ -1,0 +1,126 @@
+import io
+
+import pandas as pd
+import pytest
+from streamlit.testing.v1 import AppTest
+
+from tracker import upload, view
+from tracker.collect import load
+from tracker.flags import apply
+from tracker.variance import COLUMNS
+
+
+def app(page="overview"):
+    at = AppTest.from_file("../streamlit_app.py", default_timeout=30).run()
+    if page != "overview":
+        at.switch_page(f"app_pages/{page}.py").run()
+    assert not at.exception
+    return at
+
+
+@pytest.mark.parametrize("period,month,text", [
+    ("FY2027Q2", 6, "Oct–Dec 2026"), ("FY2027Q1", 6, "Jul–Sep 2026"), ("FY2026Q4", 6, "Apr–Jun 2026"),
+    ("FY2027Q3", 1, "Aug–Oct 2026"), ("FY2027Q4", 1, "Nov–Jan 2027"), ("FY2026Q1", 1, "Feb–Apr 2025"),
+    ("FY2026Q4", 12, "Oct–Dec 2026"), ("FY2026", 12, "2026"), ("FY2027", 6, "Year to Jun 2027"),
+])
+def test_period_names(period, month, text):
+    assert view.when(period, month) == text
+
+
+def test_overview_counts_and_order():
+    m = {x.label: x.value for x in app().metric}
+    assert m == {"Plans with a result": "34", "🟢 On plan": "25", "🔵 Big beat": "5", "🟠 Small miss": "3", "🔴 Big miss": "1"}
+    top = view.latest_headline(apply(load("variance")[COLUMNS], load("variance_reasons")))
+    assert list(top.ticker) == ["NVDA", "MSFT", "JPM", "AWK"]
+
+
+def test_changing_the_limit_changes_the_flags():
+    at = app()
+    at.number_input(key="limit_pct").set_value(2.0).run()
+    assert {x.label: x.value for x in at.metric}["🔴 Big miss"] == "2"  # American Water's 3% underspend joins
+
+
+@pytest.mark.parametrize("page,key", [("company", "metric_"), ("forecast", "fc_")])
+@pytest.mark.parametrize("ticker", ["MSFT", "NVDA", "JPM", "AWK"])
+def test_every_company_and_measure_renders(page, key, ticker):
+    at = app(page)
+    at.segmented_control(key="company").set_value(ticker).run()
+    for option in load("variance").query("ticker == @ticker").metric.unique():
+        if page == "company" or option not in ("gross_margin", "azure_growth_cc"):
+            at.segmented_control(key=key + ticker).set_value(option).run()
+            assert not at.exception and len(at.metric) == 4
+
+
+def test_company_numbers_jpm():
+    at = app("company")
+    at.segmented_control(key="company").set_value("JPM").run()
+    assert [x.value for x in at.metric] == ["about $103.0B", "$78.2B", "76%", "$106.2B"]
+
+
+def test_slider_moves_the_worst_case_only():
+    at = app("forecast")
+    before = [x.value for x in at.metric]
+    at.slider(key="worst").set_value(20.0).run()
+    after = [x.value for x in at.metric]
+    assert (before[1], after[1]) == ("$86.7B", "$77.1B")  # 96.34 x 0.9, then x 0.8
+    assert before[0] == after[0] and before[2:] == after[2:]
+
+
+def test_forecast_page_follows_the_sidebar_limits():
+    at = app("forecast")
+    assert "🔴 Big miss" in [x.value for x in at.caption]
+    at.number_input(key="limit_pct").set_value(20.0).run()
+    assert "🔴 Big miss" not in [x.value for x in at.caption]
+
+
+@pytest.mark.parametrize("low,high,unit,text", [
+    (96.0, 97.1, "USD bn", "$96.0–97.1B"), (6.02, 6.12, "USD/share", "$6.02–6.12"), (49, 50, "%", "49.0–50.0%"), (103, 103, "USD bn", "about $103.0B"),
+])
+def test_plan_ranges_have_one_dollar_sign(low, high, unit, text):
+    assert view.span(low, high, unit) == text
+
+
+def test_excel_export_opens_with_all_sheets():
+    book = pd.read_excel(io.BytesIO(view.to_excel({"A": load("forecast"), "B": load("guidance")})), sheet_name=None)
+    assert list(book) == ["A", "B"] and len(book["B"]) == len(load("guidance"))
+
+
+def test_template_passes_its_own_checks_and_flags_by_hand():
+    clean, problems = upload.check(upload.read(io.BytesIO(view.to_excel({"Budget": upload.TEMPLATE})), "t.xlsx"))
+    assert problems == []
+    r = upload.calculate(clean, 5, 1).set_index(["metric", "period"])
+    assert r.loc[("Revenue", "2026-Q2")].gap_pct == pytest.approx(-6.3636, abs=1e-3)  # 103 vs 110
+    assert r.flag.to_dict() == {
+        ("Revenue", "2026-Q1"): "green", ("Revenue", "2026-Q2"): "red", ("Revenue", "2026-Q3"): "none",
+        ("Operating expenses", "2026-Q1"): "orange", ("Operating expenses", "2026-Q2"): "red", ("Operating expenses", "2026-Q3"): "none",
+        ("Gross margin %", "2026-Q1"): "blue", ("Gross margin %", "2026-Q2"): "orange", ("Gross margin %", "2026-Q3"): "none"}
+
+
+@pytest.mark.parametrize("rows,message", [
+    ([["2026-Q1", "Revenue", 10, 9], ["2026-Q3", "Revenue", 10, 9]], "Revenue: 2026-Q2 is missing"),
+    ([["2025-Q4", "Revenue", 10, 9], ["2026-Q2", "Revenue", 10, 9]], "Revenue: 2026-Q1 is missing"),
+    ([["2026-Q1", "Sales", 10, 9]], "Row 2: unknown metric"),
+    ([["2026-Q1", "Revenue", 10, -9]], "Row 2: Revenue cannot be negative"),
+    ([["2026-Q1", "Revenue", -10, 9]], "Row 2: budget must be above zero"),
+    ([["2026-Q1", "Revenue", None, 9]], "Row 2: budget is empty"),
+    ([["2026-Q1", "Revenue", "ten", 9]], "Row 2: budget is not a number"),
+    ([["Jan 2026", "Revenue", 10, 9]], "Row 2: period should look like 2026-Q1"),
+    ([["2026-Q1", "Revenue", 10, 9]] * 2, "Row 3: the same period and metric appear twice"),
+])
+def test_bad_files_are_explained(rows, message):
+    clean, problems = upload.check(pd.DataFrame(rows, columns=upload.COLUMNS))
+    assert clean is None and any(p.startswith(message) for p in problems), problems
+
+
+def test_missing_columns_empty_file_and_loss():
+    assert upload.check(pd.DataFrame({"period": ["2026-Q1"]}))[1] == ["Missing column: metric", "Missing column: budget", "Missing column: actual"]
+    assert upload.check(pd.DataFrame(columns=upload.COLUMNS))[1] == ["The file has no rows"]
+    assert upload.check(pd.DataFrame([["2026-Q1", "eps", 1, -0.5]], columns=upload.COLUMNS))[1] == []
+
+
+def test_upload_page_accepts_the_template_and_explains_a_bad_file():
+    at = app("upload")
+    at.file_uploader(key="own_file").set_value(("b.csv", upload.TEMPLATE.to_csv(index=False).encode(), "text/csv")).run()
+    assert not at.exception and [x.value for x in at.metric] == ["1", "1", "2", "2"]
+    at.file_uploader(key="own_file").set_value(("b.csv", b"period,metric,budget,actual\n2026-Q1,Sales,1,1\n", "text/csv")).run()
+    assert not at.exception and "unknown metric" in at.error[0].value

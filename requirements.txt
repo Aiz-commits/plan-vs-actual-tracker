@@ -1,0 +1,8 @@
+requests
+pandas
+streamlit
+altair
+openpyxl
+sqlalchemy
+psycopg[binary]
+pytest

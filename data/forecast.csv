@@ -1,0 +1,17 @@
+ticker,period,metric,unit,method,reported_so_far,base,best,worst,typical_error_pct,years_tested,plan_low,plan_high,latest_low,latest_high,base_flag,best_flag,worst_flag,base_gap_pct
+MSFT,FY2027Q2,revenue,USD bn,trend,,96.341,101.158,86.7069,2.8797,3.0,96.0,97.1,96.0,97.1,green,green,red,-0.2165
+MSFT,FY2027Q3,revenue,USD bn,trend,,100.5818,105.6109,90.5236,,,,,,,,,,
+MSFT,FY2027Q4,revenue,USD bn,trend,,105.0092,110.2597,94.5083,,,,,,,,,,
+MSFT,FY2027,revenue,USD bn,trend,92.279,394.211,409.3076,364.0178,1.6839,3.0,,,,,,,,
+NVDA,FY2027Q4,revenue,USD bn,trend,,138.3126,145.2282,124.4814,5.3711,2.0,126.1,133.9,126.1,133.9,green,blue,orange,6.3943
+NVDA,FY2027,revenue,USD bn,trend,293.681,431.9936,438.9092,418.1624,1.6578,2.0,,,,,,,,
+NVDA,FY2027Q4,operating_expenses,USD bn,trend,,10.2458,9.7335,11.2704,3.6291,2.0,11.0,11.0,11.0,11.0,blue,blue,orange,-6.856
+NVDA,FY2027,operating_expenses,USD bn,trend,25.185,35.4308,34.9185,36.4554,1.068,2.0,,,,,,,,
+JPM,FY2026Q4,net_interest_income,USD bn,trend,,27.973,29.3716,25.1757,1.7891,3.0,,,,,,,,
+JPM,FY2026,net_interest_income,USD bn,trend,78.246,106.219,107.6176,103.4217,0.4675,3.0,103.0,103.0,106.2,106.2,green,green,green,3.1252
+JPM,FY2026Q4,adjusted_expense,USD bn,trend,,28.0421,26.64,30.8463,3.8183,3.0,,,,,,,,
+JPM,FY2026,adjusted_expense,USD bn,trend,81.059,109.1011,107.699,111.9053,1.0408,3.0,105.0,105.0,108.6,108.6,orange,orange,red,3.9058
+AWK,FY2026Q4,adjusted_eps,USD/share,seasonal,,1.302,1.3671,1.1718,10.8092,3.0,,,,,,,,
+AWK,FY2026,adjusted_eps,USD/share,seasonal,4.63,5.932,5.9971,5.8018,2.4142,3.0,6.02,6.12,6.07,6.12,orange,orange,orange,-2.2735
+AWK,FY2026Q4,capital_investment,USD bn,seasonal,,1.2139,1.2746,1.0925,15.773,3.0,,,,,,,,
+AWK,FY2026,capital_investment,USD bn,seasonal,2.8,4.0139,4.0746,3.8925,5.533,3.0,3.7,3.7,3.7,3.7,red,red,red,8.4845

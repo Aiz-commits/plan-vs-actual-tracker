@@ -1,0 +1,9 @@
+[theme]
+primaryColor = "#257de0"
+metricValueFontSize = "1.6rem"
+
+[server]
+maxUploadSize = 2
+
+[browser]
+gatherUsageStats = false
