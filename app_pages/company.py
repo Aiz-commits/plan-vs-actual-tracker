@@ -1,7 +1,7 @@
 import streamlit as st
 from sqlalchemy.exc import SQLAlchemyError
 
-from tracker import db, ui, view
+from tracker import db, excel, ui, view
 
 st.title("One company: plan against result")
 c, ticker = ui.pick_company()
@@ -50,7 +50,8 @@ with st.container(border=True):
 st.subheader(f":material/table_rows: All {c['name']} plans")
 table = view.table(f.sort_values(["metric", "period"], ascending=[True, False]), ui.load("companies")).drop(columns="Company")
 st.dataframe(table, hide_index=True, column_config=ui.link_columns(), alt=f"All {c['name']} plans and results")
-ui.export(f"{ticker}_plan_vs_actual.xlsx", {"Plan vs actual": table, "Forecast": ahead[ahead.ticker == ticker]}, "export_one")
+ui.export(f"{ticker}_plan_vs_actual.xlsx", excel.report(f, ui.load("companies"), {"Forecast": ahead[ahead.ticker == ticker]}),
+          "export_one")
 
 big = f[f.flag.isin(["red", "blue"])]
 if len(big):

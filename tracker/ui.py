@@ -123,6 +123,7 @@ def footer():
             'Green means on plan, orange a small miss, red a big miss, blue a big beat.</div>')
 
 
-def export(name, sheets, key):
-    st.download_button("Download as Excel", view.to_excel(sheets), file_name=name, icon=":material/download:", key=key,
+def export(name, data, key):
+    """data: the bytes of a workbook, from tracker.excel."""
+    st.download_button("Download as Excel", data, file_name=name, icon=":material/download:", key=key,
                        mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", on_click="ignore")

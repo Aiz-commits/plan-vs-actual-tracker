@@ -109,14 +109,6 @@ def scenario_points(actuals, ahead, ticker, metric, fy_end_month, history=6):
 
 
 def to_excel(sheets):
-    """{sheet name: table} -> bytes of one workbook, with readable column widths."""
-    buf = io.BytesIO()
-    with pd.ExcelWriter(buf, engine="openpyxl") as w:
-        for name, df in sheets.items():
-            df.to_excel(w, sheet_name=name, index=False)
-            ws = w.sheets[name]
-            ws.freeze_panes = "A2"
-            for col in ws.columns:
-                width = max(len(str(c.value)) for c in col if c.value is not None)
-                ws.column_dimensions[col[0].column_letter].width = min(width + 2, 60)
-    return buf.getvalue()
+    """{sheet name: table} -> bytes of one styled workbook."""
+    from tracker import excel  # excel uses this module, so import it late
+    return excel.tables(sheets)

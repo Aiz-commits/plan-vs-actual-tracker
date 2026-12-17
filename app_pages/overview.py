@@ -1,7 +1,7 @@
 import altair as alt
 import streamlit as st
 
-from tracker import ui, view
+from tracker import excel, ui, view
 
 st.title("Did these companies hit their own plan?")
 st.markdown("Big companies make plans. Do they keep them? Each **plan** below is set against what **really happened**.")
@@ -52,5 +52,5 @@ wanted = st.pills("Show", list(view.FLAGS), selection_mode="multi", format_func=
 show = f[f.flag.isin(wanted)] if wanted else f
 show = show.assign(size=show.outside_pct.abs().fillna(show.outside.abs())).sort_values("size", ascending=False)
 st.dataframe(view.table(show, companies), hide_index=True, column_config=ui.link_columns(), alt="Plans and results for all companies")
-ui.export("plan_vs_actual.xlsx", {"Plan vs actual": view.table(f, companies), "Forecast": ui.load("forecast"),
-                                  "Guidance": ui.load("guidance")}, "export_all")
+ui.export("plan_vs_actual.xlsx", excel.report(f, companies, {"Forecast": ui.load("forecast"), "Guidance": ui.load("guidance")}),
+          "export_all")

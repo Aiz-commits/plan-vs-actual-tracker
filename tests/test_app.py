@@ -124,3 +124,21 @@ def test_upload_page_accepts_the_template_and_explains_a_bad_file():
     assert not at.exception and [x.value for x in at.metric] == ["1", "1", "2", "2"]
     at.file_uploader(key="own_file").set_value(("b.csv", b"period,metric,budget,actual\n2026-Q1,Sales,1,1\n", "text/csv")).run()
     assert not at.exception and "unknown metric" in at.error[0].value
+
+
+def test_excel_report_summary_first_and_numbers_kept():
+    from openpyxl import load_workbook
+    from tracker import excel
+    f = apply(load("variance")[COLUMNS], load("variance_reasons"), 5, 1)
+    book = load_workbook(io.BytesIO(excel.report(f, load("companies"), {"Forecast": load("forecast")})))
+    assert book.sheetnames == ["Summary", "Plan vs actual", "Forecast"]
+    s, d = book["Summary"], book["Plan vs actual"]
+    assert s["A4"].value == "30 of 34 plans met or beaten"
+    assert [s.cell(7, j).value for j in range(1, 5)] == [25, 5, 3, 1]
+    assert d.freeze_panes == "A2" and d.auto_filter.ref.startswith("A1:")
+    rows = {(r[0], r[1], r[2]): r for r in d.iter_rows(min_row=2, values_only=True)}
+    nvda = rows[("Nvidia", "Gross margin", "Feb–Apr 2025")]
+    assert nvda[3] == "Big miss" and nvda[4:7] == (70.1, 71.1, 60.52)
+    red = [c for c in d["D"][1:] if c.value == "Big miss"]
+    assert len(red) == 1 and red[0].fill.fgColor.rgb.endswith("DC3C3D")
+    assert len(rows) == len(f)
