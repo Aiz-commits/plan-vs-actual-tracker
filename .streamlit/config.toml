@@ -12,7 +12,7 @@ baseFontSize = 16
 font = "Inter:https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap, sans-serif"
 headingFontWeights = [700, 650, 600]
 headingFontSizes = ["2.6rem", "1.6rem", "1.25rem"]
-metricValueFontSize = "1.9rem"
+metricValueFontSize = "1.6rem"
 dataframeHeaderBackgroundColor = "#f5f5f7"
 
 [theme.sidebar]
