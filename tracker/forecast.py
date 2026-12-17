@@ -103,3 +103,64 @@ def forecast(actuals, sec, variance, tested, best_pct=BEST_PCT, worst_pct=WORST_
                 row["base_gap_pct"] = (row["base"] / g.plan - 1) * 100
             rows.append(row)
     return pd.DataFrame(rows).round(4)
+
+
+UNTIL = (2027, 12)  # extend estimates through the end of calendar 2027
+
+
+def _start(fy, q, fy_end_month):
+    """(year, month) a fiscal quarter starts in, as one number: year * 12 + month - 1."""
+    end = fy * 12 + fy_end_month - 1 - 3 * (4 - q)
+    return end - 2
+
+
+def outlook(actuals, sec, fy_end, best_pct=BEST_PCT, worst_pct=WORST_PCT, until=UNTIL, variance=None):
+    """Estimates after the current fiscal year, through the end of `until` (year, month).
+
+    The same base method carries on: trend keeps the same quarterly growth, seasonal keeps this year's growth on
+    last year's quarter. The best and worst cases widen with the square root of how many quarters ahead it is.
+    The current year's forecast is left to forecast() and is not repeated here.
+    """
+    both = pd.concat([actuals, sec[sec.metric == "capex_gaap"]], ignore_index=True)
+    limit = until[0] * 12 + until[1] - 1
+    rows = []
+    for (ticker, metric), (method, names, _) in MODELS.items():
+        h = quarters(both, ticker, names)
+        if not h:
+            continue
+        (fy, done), last = list(h.items())[-1]
+        known = {**h, **project(h, method)}
+        growth = (last / h[fy - 1, done]) ** 0.25
+        now, before = (sum(h[y, q] for q in range(1, done + 1)) for y in (fy, fy - 1))
+        unit = actuals[(actuals.ticker == ticker) & (actuals.metric == metric)].unit.iloc[-1]
+        lower_is_best = HIGHER_IS_BETTER[metric] is False
+        mine = []
+        y, q = fy, 4
+        while True:
+            y, q = (y + 1, 1) if q == 4 else (y, q + 1)
+            if _start(y, q, fy_end[ticker]) > limit:
+                break
+            k = (y - fy) * 4 + q - done  # quarters after the last reported one
+            base = last * growth ** k if method == "trend" else known[y - 1, q] * now / before
+            known[y, q] = base
+            up, down = best_pct / 100 * k ** 0.5, worst_pct / 100 * k ** 0.5
+            best, worst = (base * (1 - up), base * (1 + down)) if lower_is_best else (base * (1 + up), base * (1 - down))
+            mine.append(dict(ticker=ticker, period=f"FY{y}Q{q}", metric=metric, unit=unit, method=method, quarters_ahead=k,
+                             base=base, best=best, worst=worst, range_pct=max(up, down) * 100))
+        for year in sorted({int(r["period"][2:6]) for r in mine}):
+            qs = [r for r in mine if r["period"].startswith(f"FY{year}Q")]
+            if len(qs) == 4:
+                mine.append(dict(ticker=ticker, period=f"FY{year}", metric=metric, unit=unit, method=method,
+                                 quarters_ahead=qs[-1]["quarters_ahead"], base=sum(r["base"] for r in qs),
+                                 best=sum(r["best"] for r in qs), worst=sum(r["worst"] for r in qs)))
+        rows += mine
+    out = pd.DataFrame(rows)
+    if variance is not None and len(out):  # the company's own plan, where it gave one this far ahead
+        out = out.merge(variance[["ticker", "period", "metric", "plan_low", "plan_high"]], how="left")
+    return out.round(4)
+
+
+def history(actuals, sec, ticker, metric):
+    """Reported quarters used by the forecast: {(year, quarter): value}."""
+    both = pd.concat([actuals, sec[sec.metric == "capex_gaap"]], ignore_index=True)
+    return quarters(both, ticker, MODELS[ticker, metric][1])

@@ -2,7 +2,7 @@ import pandas as pd
 import streamlit as st
 
 from tracker import ui, view
-from tracker.forecast import BEST_PCT, MODELS, WORST_PCT, forecast
+from tracker.forecast import BEST_PCT, MODELS, WORST_PCT, forecast, history, outlook
 
 NOTES = {
     ("NVDA", None): "Nvidia's current quarter has 14 weeks instead of 13. The forecast does not add the extra week, so the real figures could be higher.",
@@ -41,6 +41,28 @@ with st.container(border=True):
                     alt="Reported figures, forecast with best and worst cases, and the original plan")
     st.caption(("Each point is one quarter." if pd.isna(year.plan_low) else "Each point is the total for the year so far.")
                + " The shaded area runs from the worst to the best case.")
+
+further = outlook(actuals, ui.load("actuals_sec"), ui.load("companies").set_index("ticker").fy_end_month.to_dict(),
+                  best, worst, variance=ui.load("variance"))
+mine = further[(further.ticker == ticker) & (further.metric == metric)]
+if len(mine):
+    with st.container(border=True):
+        st.subheader(":material/update: Estimate to the end of 2027")
+        q = mine[mine.period.str.contains("Q")]
+        st.caption(f"An estimate, not a plan the company gave. It carries the same method forward. The further out, the less "
+                   f"certain, so the range widens: ±{q.range_pct.iloc[0]:.0f}% at first, ±{q.range_pct.iloc[-1]:.0f}% by the last quarter.")
+        pts = view.outlook_points(history(actuals, ui.load("actuals_sec"), ticker, metric), f[f.period.str.contains("Q")], mine, c.fy_end_month)
+        st.altair_chart(ui.scenario_chart(pts, unit, plan_line=False), alt="Reported quarters, then the estimate to the end of 2027")
+        table = pd.DataFrame({"Period": [view.when(p, c.fy_end_month) for p in mine.period],
+                              "Worst case": [view.amount(v, unit) for v in mine.worst],
+                              "Estimate": [view.amount(v, unit) for v in mine.base],
+                              "Best case": [view.amount(v, unit) for v in mine.best],
+                              "Company plan": [view.span(lo, hi, unit) if pd.notna(lo) else "None given"
+                                               for lo, hi in zip(mine.plan_low, mine.plan_high)]})
+        st.dataframe(table, hide_index=True, alt="Estimate for each quarter to the end of 2027")
+        if ticker == "NVDA":
+            st.warning("Nvidia has grown very fast lately, and this method assumes that pace carries on all year. "
+                       "Treat these figures as an upper-end scenario, not an expectation.", icon=":material/warning:")
 
 st.markdown(f"**How reliable is it?** In {int(r.years_tested)} past years, the same method was off by {r.typical_error_pct:.1f}% on average "
             "for this kind of period. That is a small test, so treat it as a rough guide.")

@@ -112,3 +112,15 @@ def to_excel(sheets):
     """{sheet name: table} -> bytes of one styled workbook."""
     from tracker import excel  # excel uses this module, so import it late
     return excel.tables(sheets)
+
+
+def outlook_points(history, ahead, further, fy_end_month, shown=6):
+    """Last reported quarters, then this year's forecast and the estimate beyond, one row per quarter."""
+    rows = [dict(label=when(f"FY{y}Q{q}", fy_end_month), reported=v) for (y, q), v in list(history.items())[-shown:]]
+    for r in pd.concat([ahead, further]).itertuples():
+        if "Q" in r.period:
+            rows.append(dict(label=when(r.period, fy_end_month), base=r.base, best=r.best, worst=r.worst))
+    out = pd.DataFrame(rows).reindex(columns=["label", "reported", "base", "best", "worst", "plan_low", "plan_high"])
+    last = out.reported.last_valid_index()  # join the estimate to the last reported point
+    out.loc[last, ["base", "best", "worst"]] = out.reported[last]
+    return out.assign(order=range(len(out)))

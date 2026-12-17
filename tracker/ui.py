@@ -84,21 +84,25 @@ def plan_chart(df, unit):
     return (wide + line + dot).properties(height=320)
 
 
-def scenario_chart(df, unit):
+def scenario_chart(df, unit, plan_line=True):
     """Reported line, forecast line, best-to-worst band and the original plan."""
     x = alt.X("label:N", sort=list(df.label), title=None, axis=alt.Axis(labelAngle=0, labelLimit=110))
     y = dict(title=axis_title(unit), scale=alt.Scale(zero=False))
     long = df.melt(["label", "order"], ["reported", "base"], "kind", "value").dropna(subset=["value"])
     long["kind"] = long.kind.map({"reported": "Reported", "base": "Forecast"})
     period = alt.Tooltip("label", title="Period")
+    kinds = ["Reported", "Forecast", "Original plan"] if plan_line else ["Reported", "Estimate"]
+    long["kind"] = long.kind.replace({"Forecast": kinds[1]})
     colour = alt.Color("kind:N", legend=alt.Legend(title=None, orient="top", columns=2),
-                       scale=alt.Scale(domain=["Reported", "Forecast", "Original plan"], range=[BLUE, ORANGE, GREY]))
+                       scale=alt.Scale(domain=kinds, range=[BLUE, ORANGE, GREY][:len(kinds)]))
     band = alt.Chart(df.dropna(subset=["best"])).mark_area(color=ORANGE, opacity=.15).encode(
         x=x, y=alt.Y("worst:Q", **y), y2="best:Q",
         tooltip=[period, alt.Tooltip("worst", title="Worst case", format=",.2f"), alt.Tooltip("best", title="Best case", format=",.2f")])
     lines = alt.Chart(long).mark_line(strokeWidth=2, point=alt.OverlayMarkDef(size=70, filled=True)).encode(
         x=x, y=alt.Y("value:Q", **y), color=colour, order="order:Q",
         tooltip=[period, alt.Tooltip("kind", title="Type"), alt.Tooltip("value", title="Amount", format=",.2f")])
+    if not plan_line:
+        return (band + lines).properties(height=340)
     plan = alt.Chart(df.dropna(subset=["plan_low"]).assign(kind="Original plan", mid=lambda d: (d.plan_low + d.plan_high) / 2))
     tip = [period, alt.Tooltip("plan_low", title="Plan from", format=",.2f"), alt.Tooltip("plan_high", title="Plan to", format=",.2f")]
     if df.plan_low.notna().sum() > 1:  # yearly plan: one dashed line across the chart
@@ -121,6 +125,13 @@ def style():
 def footer():
     st.html('<div class="foot">Plans come from each company\'s own guidance. Results come from its filings with the SEC. '
             'Green means on plan, orange a small miss, red a big miss, blue a big beat.</div>')
+
+
+def outlook():
+    """The estimate to the end of 2027, with the default best and worst cases."""
+    from tracker import forecast
+    return forecast.outlook(load("actuals"), load("actuals_sec"), load("companies").set_index("ticker").fy_end_month.to_dict(),
+                            variance=load("variance"))
 
 
 def export(name, data, key):

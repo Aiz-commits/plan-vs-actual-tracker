@@ -1,7 +1,7 @@
 import pytest
 
 from tracker.collect import load
-from tracker.forecast import MODELS, backtest, forecast, project
+from tracker.forecast import MODELS, backtest, forecast, outlook, project
 
 Q4 = {(2025, 4): 1.22}
 
@@ -74,3 +74,28 @@ def test_only_the_current_year_and_every_model_is_tested():
 def test_compared_with_the_original_plan():
     r = run().loc[("JPM", "FY2026", "net_interest_income")]
     assert (r.plan_low, r.latest_low) == (103, 106.2)
+
+
+def test_outlook_runs_to_end_of_2027_and_widens():
+    from tracker.collect import load as raw
+    from tracker import db
+    L = lambda n: db.typed(raw(n))
+    fy_end = L("companies").set_index("ticker").fy_end_month.to_dict()
+    o = outlook(L("actuals"), L("actuals_sec"), fy_end, variance=L("variance"))
+    last = o[o.period.str.contains("Q")].groupby("ticker").period.max().to_dict()
+    assert last == {"MSFT": "FY2028Q2", "NVDA": "FY2028Q4", "JPM": "FY2027Q4", "AWK": "FY2027Q4"}  # all reach Dec 2027
+    for _, g in o[o.period.str.contains("Q")].groupby(["ticker", "metric"]):
+        assert g.range_pct.is_monotonic_increasing and (g.worst != g.best).all()
+    awk = o[(o.ticker == "AWK") & (o.period == "FY2027") & (o.metric == "adjusted_eps")].iloc[0]
+    assert (awk.plan_low, awk.plan_high) == (6.53, 6.63)
+
+
+def test_outlook_trend_carries_on_from_this_years_forecast():
+    from tracker.collect import load as raw
+    from tracker import db
+    L = lambda n: db.typed(raw(n))
+    fy_end = L("companies").set_index("ticker").fy_end_month.to_dict()
+    ahead = L("forecast").set_index(["ticker", "metric", "period"]).base
+    o = outlook(L("actuals"), L("actuals_sec"), fy_end).set_index(["ticker", "metric", "period"]).base
+    step = ahead["MSFT", "revenue", "FY2027Q4"] / ahead["MSFT", "revenue", "FY2027Q3"]
+    assert o["MSFT", "revenue", "FY2028Q1"] / ahead["MSFT", "revenue", "FY2027Q4"] == pytest.approx(step, rel=1e-3)

@@ -52,5 +52,5 @@ wanted = st.pills("Show", list(view.FLAGS), selection_mode="multi", format_func=
 show = f[f.flag.isin(wanted)] if wanted else f
 show = show.assign(size=show.outside_pct.abs().fillna(show.outside.abs())).sort_values("size", ascending=False)
 st.dataframe(view.table(show, companies), hide_index=True, column_config=ui.link_columns(), alt="Plans and results for all companies")
-ui.export("plan_vs_actual.xlsx", excel.report(f, companies, {"Forecast": ui.load("forecast"), "Guidance": ui.load("guidance")}),
+ui.export("plan_vs_actual.xlsx", excel.report(f, companies, {"Guidance": ui.load("guidance")}, ui.load("forecast"), ui.outlook()),
           "export_all")

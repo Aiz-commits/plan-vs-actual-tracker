@@ -50,7 +50,8 @@ with st.container(border=True):
 st.subheader(f":material/table_rows: All {c['name']} plans")
 table = view.table(f.sort_values(["metric", "period"], ascending=[True, False]), ui.load("companies")).drop(columns="Company")
 st.dataframe(table, hide_index=True, column_config=ui.link_columns(), alt=f"All {c['name']} plans and results")
-ui.export(f"{ticker}_plan_vs_actual.xlsx", excel.report(f, ui.load("companies"), {"Forecast": ahead[ahead.ticker == ticker]}),
+ui.export(f"{ticker}_plan_vs_actual.xlsx", excel.report(f, ui.load("companies"), None, ahead[ahead.ticker == ticker],
+                       ui.outlook().query("ticker == @ticker")),
           "export_one")
 
 big = f[f.flag.isin(["red", "blue"])]

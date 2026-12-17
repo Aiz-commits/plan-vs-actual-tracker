@@ -152,18 +152,58 @@ def _plain(ws, df):
     _table(ws, 1, len(df) + 1, len(df.columns))
 
 
+def _forecast(ws, ahead, further, companies):
+    """This year's forecast, then the estimate to the end of 2027, in one readable table."""
+    c = companies.set_index("ticker")
+    names = ["Company", "Measure", "Period", "Type", "Worst case", "Base case", "Best case", "Range (±)",
+             "Company plan (low)", "Company plan (high)"]
+    ws["A1"] = "Forecast and estimate to the end of 2027"
+    ws["A1"].font = Font(size=16, bold=True, color=INK)
+    ws["A2"] = ("This year: the tested forecast. Later periods: an estimate that carries the same method forward, "
+                "with a range that widens the further out it goes. Neither is a company plan.")
+    ws["A2"].font = Font(italic=True, color=MUTED)
+    top = 4
+    _header(ws, top, names)
+    parts = [ahead.assign(kind="Forecast, this year", range_pct=None)]
+    if further is not None and len(further):
+        parts.append(further.assign(kind="Estimate"))
+    rows = pd.concat(parts, ignore_index=True)
+    rows["order"] = rows.ticker.map({t: i for i, t in enumerate(c.index)})
+    rows = rows.sort_values(["order", "metric"], kind="stable")
+    for i, r in enumerate(rows.itertuples(), top + 1):
+        whole_year = "Q" not in r.period
+        kind = r.kind + (", full year" if whole_year else "")
+        values = [c["name"][r.ticker], view.METRICS[r.metric], view.when(r.period, c.fy_end_month[r.ticker]), kind,
+                  r.worst, r.base, r.best, r.range_pct / 100 if not _empty(r.range_pct) else None, r.plan_low, r.plan_high]
+        for j, v in enumerate(values, 1):
+            ws.cell(i, j, None if _empty(v) else v)
+        for j in (5, 6, 7, 9, 10):
+            ws.cell(i, j).number_format = NUMBER[r.unit]
+        ws.cell(i, 8).number_format = "0%"
+        ws.cell(i, 6).font = Font(bold=True, color=INK)
+        if r.kind == "Estimate":
+            ws.cell(i, 4).font = Font(italic=True, color="B35A1F")
+        if whole_year:
+            for j in range(1, len(names) + 1):
+                ws.cell(i, j).fill = PatternFill("solid", fgColor="F5F5F7")
+    _widths(ws, [20, 22, 16, 26, 13, 13, 13, 11, 18, 18])
+    _table(ws, top, top + len(rows), len(names))
+
+
 def _bytes(wb):
     buf = io.BytesIO()
     wb.save(buf)
     return buf.getvalue()
 
 
-def report(flagged, companies, extra=None):
-    """Summary, then every plan against its result, then any extra tables {sheet name: DataFrame}."""
+def report(flagged, companies, extra=None, ahead=None, further=None):
+    """Summary, every plan against its result, the forecast (when given), then any extra tables {sheet name: DataFrame}."""
     wb = Workbook()
     wb.active.title = "Summary"
     _summary(wb.active, flagged, companies)
     _detail(wb.create_sheet("Plan vs actual"), flagged, companies)
+    if ahead is not None:
+        _forecast(wb.create_sheet("Forecast"), ahead, further, companies)
     for name, df in (extra or {}).items():
         _plain(wb.create_sheet(name), df)
     return _bytes(wb)

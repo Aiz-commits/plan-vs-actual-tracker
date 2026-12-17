@@ -130,7 +130,7 @@ def test_excel_report_summary_first_and_numbers_kept():
     from openpyxl import load_workbook
     from tracker import excel
     f = apply(load("variance")[COLUMNS], load("variance_reasons"), 5, 1)
-    book = load_workbook(io.BytesIO(excel.report(f, load("companies"), {"Forecast": load("forecast")})))
+    book = load_workbook(io.BytesIO(excel.report(f, load("companies"), None, load("forecast"))))
     assert book.sheetnames == ["Summary", "Plan vs actual", "Forecast"]
     s, d = book["Summary"], book["Plan vs actual"]
     assert s["A4"].value == "30 of 34 plans met or beaten"
