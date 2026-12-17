@@ -36,28 +36,28 @@ if now.plan_change:
 
 with st.container(border=True):
     if yearly:
-        st.subheader("How the year is building towards the plan")
+        st.subheader(":material/show_chart: How the year is building towards the plan")
         pts = view.scenario_points(ui.load("actuals"), ahead, ticker, metric, c.fy_end_month)
         st.altair_chart(ui.scenario_chart(pts, unit), alt="Running total for the year against the original plan")
         st.caption("Each point is the total for the year so far. The shaded area runs from the worst to the best case.")
     else:
-        st.subheader("Plan and actual, quarter by quarter")
+        st.subheader(":material/show_chart: Plan and actual, quarter by quarter")
         d = m.assign(label=m.period.map(name), plan_text=[view.span(r.plan_low, r.plan_high, unit) for r in m.itertuples()],
                      actual_text=[view.amount(r.actual, unit) for r in m.itertuples()],
                      gap_text=[view.gap_text(r.gap, r.gap_pct, unit) for r in m.itertuples()])
         st.altair_chart(ui.plan_chart(d, unit), alt="Plan range and actual for each quarter")
 
-st.subheader(f"All {c['name']} plans")
+st.subheader(f":material/table_rows: All {c['name']} plans")
 table = view.table(f.sort_values(["metric", "period"], ascending=[True, False]), ui.load("companies")).drop(columns="Company")
 st.dataframe(table, hide_index=True, column_config=ui.link_columns(), alt=f"All {c['name']} plans and results")
 ui.export(f"{ticker}_plan_vs_actual.xlsx", {"Plan vs actual": table, "Forecast": ahead[ahead.ticker == ticker]}, "export_one")
 
 big = f[f.flag.isin(["red", "blue"])]
 if len(big):
-    st.subheader("Why the big gaps happened")
+    st.subheader(":material/lightbulb: Why the big gaps happened")
 for r in big.itertuples():
     with st.container(border=True):
-        st.markdown(f"{view.FLAGS[r.flag]}: **{view.METRICS[r.metric]}, {name(r.period)}**")
+        st.markdown(f"{ui.BADGE[r.flag]}: **{view.METRICS[r.metric]}, {name(r.period)}**")
         if not isinstance(r.reason, str):
             st.write("No reason recorded yet.")
             continue

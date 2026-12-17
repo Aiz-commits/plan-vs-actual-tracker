@@ -8,6 +8,9 @@ from sqlalchemy.exc import SQLAlchemyError
 from tracker import collect, db, flags, variance, view
 
 GREY, BLUE, ORANGE = "#8a8a8a", "#257de0", "#f47230"
+BADGE = {"red": ":red[:material/error:] Big miss", "orange": ":orange[:material/warning:] Small miss",
+         "green": ":green[:material/check_circle:] On plan", "blue": ":blue[:material/arrow_circle_up:] Big beat",
+         "none": ":gray[:material/schedule:] No result yet"}  # icons for the page; tables and Excel keep view.FLAGS
 
 
 @st.cache_data(ttl="10m", max_entries=1, show_spinner="Loading the figures")
@@ -104,6 +107,20 @@ def scenario_chart(df, unit):
         mark = (plan.mark_rule(strokeWidth=12, opacity=.6).encode(x=x, y=alt.Y("plan_low:Q", **y), y2="plan_high:Q", color=colour, tooltip=tip)
                 + plan.mark_tick(width=44, thickness=3).encode(x=x, y=alt.Y("mid:Q", **y), color=colour, tooltip=tip))
     return (band + mark + lines).properties(height=340)
+
+
+STYLE = """<style>
+.foot {margin-top: 3rem; padding-top: 1rem; border-top: 1px solid #e3e3e8; font-size: .85rem; color: #6e6e73}
+</style>"""
+
+
+def style():
+    st.html(STYLE)
+
+
+def footer():
+    st.html('<div class="foot">Plans come from each company\'s own guidance. Results come from its filings with the SEC. '
+            'Green means on plan, orange a small miss, red a big miss, blue a big beat.</div>')
 
 
 def export(name, sheets, key):

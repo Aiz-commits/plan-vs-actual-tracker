@@ -29,7 +29,7 @@ out = upload.calculate(clean, st.session_state.limit_pct, st.session_state.limit
 n = out.flag.value_counts()
 with st.container(horizontal=True):
     for k in ("green", "blue", "orange", "red"):
-        st.metric(view.FLAGS[k], int(n.get(k, 0)), border=True)
+        st.metric(ui.BADGE[k], int(n.get(k, 0)), border=True)
 options = list(out.metric.unique())
 metric = st.segmented_control("Measure", options, required=True, default=options[0])
 long = out[out.metric == metric].melt("period", ["budget", "actual"], "kind", "value").dropna()

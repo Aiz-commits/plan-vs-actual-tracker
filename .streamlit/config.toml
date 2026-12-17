@@ -1,9 +1,28 @@
 [theme]
+base = "light"
 primaryColor = "#257de0"
-metricValueFontSize = "1.6rem"
+backgroundColor = "#ffffff"
+secondaryBackgroundColor = "#f5f5f7"
+textColor = "#1d1d1f"
+linkColor = "#0066cc"
+borderColor = "#e3e3e8"
+showWidgetBorder = true
+baseRadius = "0.75rem"
+baseFontSize = 16
+font = "Inter:https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap, sans-serif"
+headingFontWeights = [700, 650, 600]
+headingFontSizes = ["2.6rem", "1.6rem", "1.25rem"]
+metricValueFontSize = "1.9rem"
+dataframeHeaderBackgroundColor = "#f5f5f7"
+
+[theme.sidebar]
+backgroundColor = "#f5f5f7"
 
 [server]
 maxUploadSize = 2
 
 [browser]
 gatherUsageStats = false
+
+[client]
+toolbarMode = "minimal"

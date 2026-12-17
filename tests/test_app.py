@@ -4,7 +4,7 @@ import pandas as pd
 import pytest
 from streamlit.testing.v1 import AppTest
 
-from tracker import upload, view
+from tracker import ui, upload, view
 from tracker.collect import load
 from tracker.flags import apply
 from tracker.variance import COLUMNS
@@ -29,7 +29,7 @@ def test_period_names(period, month, text):
 
 def test_overview_counts_and_order():
     m = {x.label: x.value for x in app().metric}
-    assert m == {"Plans with a result": "34", "🟢 On plan": "25", "🔵 Big beat": "5", "🟠 Small miss": "3", "🔴 Big miss": "1"}
+    assert m == {":material/fact_check: Plans with a result": "34", ui.BADGE["green"]: "25", ui.BADGE["blue"]: "5", ui.BADGE["orange"]: "3", ui.BADGE["red"]: "1"}
     top = view.latest_headline(apply(load("variance")[COLUMNS], load("variance_reasons")))
     assert list(top.ticker) == ["NVDA", "MSFT", "JPM", "AWK"]
 
@@ -37,7 +37,7 @@ def test_overview_counts_and_order():
 def test_changing_the_limit_changes_the_flags():
     at = app()
     at.number_input(key="limit_pct").set_value(2.0).run()
-    assert {x.label: x.value for x in at.metric}["🔴 Big miss"] == "2"  # American Water's 3% underspend joins
+    assert {x.label: x.value for x in at.metric}[ui.BADGE["red"]] == "2"  # American Water's 3% underspend joins
 
 
 @pytest.mark.parametrize("page,key", [("company", "metric_"), ("forecast", "fc_")])
@@ -68,9 +68,9 @@ def test_slider_moves_the_worst_case_only():
 
 def test_forecast_page_follows_the_sidebar_limits():
     at = app("forecast")
-    assert "🔴 Big miss" in [x.value for x in at.caption]
+    assert ui.BADGE["red"] in [x.value for x in at.caption]
     at.number_input(key="limit_pct").set_value(20.0).run()
-    assert "🔴 Big miss" not in [x.value for x in at.caption]
+    assert ui.BADGE["red"] not in [x.value for x in at.caption]
 
 
 @pytest.mark.parametrize("low,high,unit,text", [

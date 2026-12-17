@@ -29,14 +29,14 @@ row = st.columns([1.5, 1, 1, 1])
 row[0].metric(f"Original plan, {period}", view.span(r.plan_low, r.plan_high, unit), border=True)
 for col, case, title in zip(row[1:], ("worst", "base", "best"), ("Worst case", "Base case", "Best case")):
     col.metric(title, view.amount(r[case], unit), border=True)
-    col.caption(view.FLAGS[r[f"{case}_flag"]])
+    col.caption(ui.BADGE[r[f"{case}_flag"]])
 
 year = f[~f.period.str.contains("Q")].iloc[0]
 if pd.isna(year.plan_low):
     st.markdown(ui.safe(f"**{view.when(year.period, c.fy_end_month)}:** {view.amount(year.worst, unit)} worst, {view.amount(year.base, unit)} base, "
                         f"{view.amount(year.best, unit)} best. {c['name']} gives no plan for the full year."))
 with st.container(border=True):
-    st.subheader("Reported so far, and the forecast")
+    st.subheader(":material/show_chart: Reported so far, and the forecast")
     st.altair_chart(ui.scenario_chart(view.scenario_points(actuals, ahead, ticker, metric, c.fy_end_month), unit),
                     alt="Reported figures, forecast with best and worst cases, and the original plan")
     st.caption(("Each point is one quarter." if pd.isna(year.plan_low) else "Each point is the total for the year so far.")
