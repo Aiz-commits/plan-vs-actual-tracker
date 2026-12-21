@@ -206,6 +206,8 @@ def report(flagged, companies, extra=None, ahead=None, further=None):
         _forecast(wb.create_sheet("Forecast"), ahead, further, companies)
     for name, df in (extra or {}).items():
         _plain(wb.create_sheet(name), df)
+    for ws in wb:
+        _printable(ws)
     return _bytes(wb)
 
 
@@ -215,4 +217,63 @@ def tables(sheets):
     wb.remove(wb.active)
     for name, df in sheets.items():
         _plain(wb.create_sheet(name), df)
+    for ws in wb:
+        _printable(ws)
+    return _bytes(wb)
+
+
+def _printable(ws):
+    """Landscape A4, one page wide, header repeated on each page."""
+    ws.sheet_properties.pageSetUpPr.fitToPage = True
+    ws.page_setup.orientation, ws.page_setup.paperSize = "landscape", ws.PAPERSIZE_A4
+    ws.page_setup.fitToWidth, ws.page_setup.fitToHeight = 1, 0
+
+
+def own_report(out):
+    """The user's own budget (from upload.calculate): a summary, then every line with its coloured result."""
+    order = ["green", "blue", "orange", "red"]
+    done, wb = out[out.flag.isin(order)], Workbook()
+    ws, detail = wb.active, wb.create_sheet("Budget vs actual")
+    ws.title = "Summary"
+    good = int(done.flag.isin(["green", "blue"]).sum())
+    for cell, text, font in (("A1", "Budget vs actual", Font(size=20, bold=True, color=INK)),
+                             ("A3", f"{good} of {len(done)} results on plan or better", Font(size=16, bold=True, color=INK))):
+        ws[cell], ws[cell].font = text, font
+    ws["A2"] = f"Your own budget set against your actuals. Downloaded {dt.date.today():%d %B %Y}."
+    ws["A2"].font = Font(size=11, color=MUTED)
+    for j, k in enumerate(order, 1):
+        _flag(ws.cell(5, j), k)
+        ws.cell(6, j, int((done.flag == k).sum())).font = Font(size=16, bold=True, color=INK)
+        ws.cell(6, j).alignment = Alignment(horizontal="center", vertical="center")
+    ws.row_dimensions[6].height = 28
+    _header(ws, 8, ["Measure", "On plan", "Big beat", "Small miss", "Big miss", "No result yet"])
+    for j in range(2, 7):
+        ws.cell(8, j).alignment = Alignment(horizontal="center", vertical="center")
+    row = 8
+    for metric, g in out.groupby("metric", sort=False):
+        row += 1
+        ws.cell(row, 1, metric).font = Font(bold=True, color=INK)
+        for j, n in enumerate([int((g.flag == k).sum()) for k in order] + [int((~g.flag.isin(order)).sum())], 2):
+            ws.cell(row, j, n).alignment = Alignment(horizontal="center")
+        for j in range(1, 7):
+            ws.cell(row, j).border = Border(bottom=THIN)
+    ws.cell(row + 2, 1, "Limits for a big gap are the ones set in the app when you downloaded this file.").font = Font(italic=True, color=MUTED)
+    _widths(ws, [24, 16, 16, 16, 16, 16])
+    ws.sheet_view.showGridLines = False
+    _printable(ws)
+
+    _header(detail, 1, ["Measure", "Period", "Result", "Budget", "Actual", "Gap", "Gap %"])
+    for i, r in enumerate(out.itertuples(), 2):
+        for j, v in enumerate([r.metric, r.period, None, r.budget, r.actual, r.gap, r.gap_pct], 1):
+            detail.cell(i, j, None if _empty(v) else v)
+        _flag(detail.cell(i, 3), r.flag)
+        for j in (4, 5):
+            detail.cell(i, j).number_format = "#,##0.00"
+        detail.cell(i, 6).number_format, detail.cell(i, 7).number_format = "+#,##0.00;-#,##0.00;0.00", PCT
+    for j in range(4, 8):
+        detail.cell(1, j).alignment = Alignment(horizontal="right", vertical="center")
+    _widths(detail, [24, 12, 16, 15, 15, 15, 11])
+    _table(detail, 1, len(out) + 1, 7)
+    detail.print_title_rows = "1:1"
+    _printable(detail)
     return _bytes(wb)

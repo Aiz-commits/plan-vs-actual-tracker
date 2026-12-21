@@ -142,3 +142,39 @@ def test_excel_report_summary_first_and_numbers_kept():
     red = [c for c in d["D"][1:] if c.value == "Big miss"]
     assert len(red) == 1 and red[0].fill.fgColor.rgb.endswith("DC3C3D")
     assert len(rows) == len(f)
+
+
+def test_own_data_report_opens_on_a_summary_and_keeps_every_number():
+    from openpyxl import load_workbook
+
+    from tracker import excel
+    clean, _ = upload.check(upload.TEMPLATE)
+    out = upload.calculate(clean, 5.0, 1.0)
+    book = load_workbook(io.BytesIO(excel.own_report(out)))
+    assert book.sheetnames == ["Summary", "Budget vs actual"] and book.active.title == "Summary"
+    first, sheet = book["Summary"], book["Budget vs actual"]
+    assert first["A3"].value == "2 of 6 results on plan or better"
+    assert [c.value for c in first[5]][:4] == ["On plan", "Big beat", "Small miss", "Big miss"]
+    assert [c.value for c in first[6]][:4] == [int((out.flag == k).sum()) for k in ("green", "blue", "orange", "red")]
+    assert [c.value for c in sheet[1]] == ["Measure", "Period", "Result", "Budget", "Actual", "Gap", "Gap %"]
+    for row, r in zip(sheet.iter_rows(min_row=2, values_only=True), out.itertuples(), strict=True):
+        assert row[0] == r.metric and row[3] == r.budget
+        assert row[4] == (None if pd.isna(r.actual) else r.actual) and row[5] == (None if pd.isna(r.gap) else r.gap)
+    assert sheet["C2"].fill.fill_type == "solid" and sheet.freeze_panes == "A2" and sheet.page_setup.fitToWidth == 1
+
+
+def test_own_data_report_works_with_no_rows():
+    from tracker import excel
+    out = upload.calculate(upload.check(upload.TEMPLATE)[0], 5.0, 1.0)
+    assert excel.own_report(out.iloc[:0])  # an empty table still gives a file
+
+
+def test_every_report_sheet_prints_one_page_wide():
+    from openpyxl import load_workbook
+
+    from tracker import excel
+    f = apply(load("variance")[COLUMNS], load("variance_reasons"), 5, 1)
+    book = load_workbook(io.BytesIO(excel.report(f, load("companies"), None, load("forecast"))))
+    for ws in book:
+        assert ws.sheet_properties.pageSetUpPr.fitToPage and ws.page_setup.fitToWidth == 1, ws.title
+        assert ws.page_setup.orientation == "landscape" and ws.page_setup.fitToHeight == 0

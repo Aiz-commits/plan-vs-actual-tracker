@@ -1,7 +1,7 @@
 import altair as alt
 import streamlit as st
 
-from tracker import ui, upload, view
+from tracker import excel, ui, upload, view
 
 st.title("Check your own budget")
 st.markdown("Fill in the template with your budget and actuals, then upload it. Leave **actual** empty for periods that have not happened yet. "
@@ -44,4 +44,4 @@ table = out[["metric", "period", "result", "budget", "actual", "gap", "gap_pct"]
     columns=dict(metric="Metric", period="Period", result="Result", budget="Budget", actual="Actual", gap="Gap", gap_pct="Gap %"))
 st.dataframe(table, hide_index=True, alt="Your budget against actual", column_config={
     "Gap": st.column_config.NumberColumn(format="%.2f"), "Gap %": st.column_config.NumberColumn(format="%.1f%%")})
-ui.export("budget_vs_actual.xlsx", view.to_excel({"Budget vs actual": table}), "export_upload")
+ui.export("budget_vs_actual.xlsx", excel.own_report(out), "export_upload")
