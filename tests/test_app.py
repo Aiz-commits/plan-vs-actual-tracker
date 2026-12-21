@@ -178,3 +178,16 @@ def test_every_report_sheet_prints_one_page_wide():
     for ws in book:
         assert ws.sheet_properties.pageSetUpPr.fitToPage and ws.page_setup.fitToWidth == 1, ws.title
         assert ws.page_setup.orientation == "landscape" and ws.page_setup.fitToHeight == 0
+
+
+def test_long_reasons_wrap_inside_the_table():
+    from openpyxl import load_workbook
+
+    from tracker import excel
+    f = apply(load("variance")[COLUMNS], load("variance_reasons"), 5, 1)
+    ws = load_workbook(io.BytesIO(excel.report(f, load("companies"))))["Plan vs actual"]
+    width = ws.column_dimensions["L"].width
+    long = [c for c in ws["L"][1:] if c.value and len(c.value) > width]
+    assert long
+    for c in long:
+        assert c.alignment.wrap_text and ws.row_dimensions[c.row].height >= 15 * -(-len(c.value) // width)

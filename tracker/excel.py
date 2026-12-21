@@ -88,8 +88,11 @@ def _detail(ws, flagged, companies):
             ws.cell(i, 7).alignment = Alignment(horizontal="right")
     _widths(ws, [20, 22, 16, 13, 12, 12, 17, 13, 10, 12, 13, 90])
     _table(ws, 1, len(rows) + 1, len(names))
-    for i in range(2, len(rows) + 2):  # no wrap: one line per row, the reason runs on to the right
-        ws.cell(i, 12).alignment = Alignment(indent=1, vertical="top")
+    for i in range(2, len(rows) + 2):  # long reasons wrap, so they stay inside the table on screen and in print
+        reason = ws.cell(i, 12)
+        reason.alignment = Alignment(indent=1, vertical="top", wrap_text=True)
+        if reason.value and len(reason.value) > 80:
+            ws.row_dimensions[i].height = 15 * -(-len(reason.value) // 80)
 
 
 def _summary(ws, flagged, companies):
