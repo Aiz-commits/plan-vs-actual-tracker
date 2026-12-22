@@ -4,7 +4,7 @@ import streamlit as st
 from tracker import excel, ui, view
 from tracker.lang import num, t
 
-st.title(t("Did these companies hit their own plan?", "Ces entreprises ont-elles tenu leur propre plan ?"))
+st.title(t("Did these companies hit their own plan?", "Ces entreprises ont-elles tenu leur propre plan ?"))
 st.markdown(t("Big companies make plans. Do they keep them? Each **plan** below is set against what **really happened**.",
               "Les grandes entreprises font des plans. Les tiennent-elles ? Chaque **plan** est comparé à ce qui s'est **vraiment passé**."))
 
