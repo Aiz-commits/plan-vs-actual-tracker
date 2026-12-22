@@ -277,7 +277,7 @@ def own_report(out):
             ws.cell(row, j).border = Border(bottom=THIN)
     ws.cell(row + 2, 1, t("Limits for a big gap are the ones set in the app when you downloaded this file.",
                                "Les limites d'un gros écart sont celles choisies dans l'application au moment du téléchargement.")).font = Font(italic=True, color=MUTED)
-    _widths(ws, [24, 16, 16, 16, 16, 16])
+    _widths(ws, [24, 16, 16, 16, 16, 24])  # "Pas encore de résultat" needs the wide last column
     ws.sheet_view.showGridLines = False
     _printable(ws)
 
