@@ -1,7 +1,9 @@
-"""Wording, numbers and chart data for the app. No Streamlit in here, so it can be tested directly."""
+"""Wording, numbers and chart data for the app. No Streamlit widgets in here, so it can be tested directly."""
 import io
 
 import pandas as pd
+
+from tracker.lang import french, num, t
 
 METRICS = {
     "revenue": "Revenue", "azure_growth_cc": "Azure growth", "gross_margin": "Gross margin",
@@ -12,21 +14,37 @@ HEADLINE = {"MSFT": "revenue", "NVDA": "revenue", "JPM": "net_interest_income", 
 FLAGS = {"red": "🔴 Big miss", "orange": "🟠 Small miss", "green": "🟢 On plan", "blue": "🔵 Big beat", "none": "⚪ No result yet"}
 FLAG_COLOURS = {"Big miss": "#dc3c3d", "Small miss": "#f18a59", "On plan": "#0aac23", "Big beat": "#257de0"}
 MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
+MONTHS_FR = "janv. févr. mars avr. mai juin juil. août sept. oct. nov. déc.".split()
+
+
+def metric_name(metric):
+    return t(METRICS[metric])
+
+
+def flag_name(flag):
+    return t(FLAGS[flag].split(" ", 1)[1])
+
+
+def flag_text(flag):
+    """With the coloured dot, for tables."""
+    return f"{FLAGS[flag].split(' ', 1)[0]} {flag_name(flag)}"
 
 
 def when(period, fy_end_month):
     """FY2027Q2 with a June year end -> 'Oct–Dec 2026'."""
-    fy = int(period[2:6])
+    fy, months = int(period[2:6]), MONTHS_FR if french() else MONTHS
     if "Q" not in period:
-        return f"{fy}" if fy_end_month == 12 else f"Year to {MONTHS[fy_end_month - 1]} {fy}"
+        return f"{fy}" if fy_end_month == 12 else f"{t('Year to', 'Exercice à')} {months[fy_end_month - 1]} {fy}"
     last = fy_end_month + 3 * int(period[-1])  # months counted from January of the year before
     year = fy - 1 + (last - 1) // 12
-    return f"{MONTHS[(last - 3) % 12]}–{MONTHS[(last - 1) % 12]} {year}"
+    return f"{months[(last - 3) % 12]}–{months[(last - 1) % 12]} {year}"
 
 
 def amount(value, unit):
     if pd.isna(value):
         return "–"
+    if french():
+        return num(f"{value:.1f} %" if unit == "%" else f"{value:.2f} $" if unit == "USD/share" else f"{value:.1f} Md$")
     if unit == "%":
         return f"{value:.1f}%"
     return f"${value:.2f}" if unit == "USD/share" else f"${value:.1f}B"
@@ -34,29 +52,32 @@ def amount(value, unit):
 
 def span(low, high, unit):
     if pd.isna(low):
-        return "None given"
+        return t("None given")
     if low == high:
         return "≈" + amount(low, unit)
+    if french():
+        return f"{amount(low, unit).split(' ')[0]}–{amount(high, unit)}"
     return f"{amount(low, unit).rstrip('B%')}–{amount(high, unit).lstrip('$')}"  # one $ only: Streamlit reads two as a formula
 
 
 def gap_text(gap, gap_pct, unit):
     if pd.isna(gap):
         return "–"
-    return f"{gap:+.1f} points" if unit == "%" else f"{gap_pct:+.1f}%"
+    return num(f"{gap:+.1f} points" if unit == "%" else f"{gap_pct:+.1f}" + t("%", " %"))
 
 
 def table(flagged, companies):
     """Readable version of the flagged variance table."""
     c = companies.set_index("ticker")
-    return pd.DataFrame([{
-        "Company": c.name[r.ticker], "Metric": METRICS[r.metric], "Period": when(r.period, c.fy_end_month[r.ticker]),
-        "Result": FLAGS[r.flag], "Original plan": span(r.plan_low, r.plan_high, r.unit),
+    rows = pd.DataFrame([{
+        "Company": c.name[r.ticker], "Metric": metric_name(r.metric), "Period": when(r.period, c.fy_end_month[r.ticker]),
+        "Result": flag_text(r.flag), "Original plan": span(r.plan_low, r.plan_high, r.unit),
         "Actual": amount(r.actual, r.unit) if r.status == "reported" else "–",
         "Gap": gap_text(r.gap, r.gap_pct, r.unit),
-        "Reason given": r.reason if isinstance(r.reason, str) else "",
+        "Reason given": t(r.reason) if isinstance(r.reason, str) else "",
         "Plan source": r.plan_source, "Actual source": r.actual_source if isinstance(r.actual_source, str) else None,
     } for r in flagged.itertuples()])
+    return rows.rename(columns=t)
 
 
 def latest_headline(flagged):

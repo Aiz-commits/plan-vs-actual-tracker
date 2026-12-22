@@ -8,18 +8,26 @@ from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
 from openpyxl.utils import get_column_letter
 
 from tracker import view
+from tracker.lang import french, t
 
 INK, MUTED, LINE, HEAD = "1D1D1F", "6E6E73", "E3E3E8", "1D1D1F"
 FLAG_FILL = {"red": "DC3C3D", "orange": "F18A59", "green": "0AAC23", "blue": "257DE0"}  # the app's colours
 FLAG_TEXT = {"red": "FFFFFF", "orange": "1D1D1F", "green": "FFFFFF", "blue": "FFFFFF"}
-FLAG_NAME = {k: v.split(" ", 1)[1] for k, v in view.FLAGS.items()}  # "Big miss", without the emoji
 NUMBER = {"USD bn": '"$"#,##0.0##"B"', "USD/share": '"$"#,##0.00', "%": '0.0##"%"'}
 GAP = {"USD bn": '+"$"#,##0.0##"B";-"$"#,##0.0##"B";"$"0"B"', "USD/share": '+"$"0.00;-"$"0.00;"$"0.00',
        "%": '+0.0##" pts";-0.0##" pts";0" pts"'}
+NUMBER_FR = {"USD bn": '#,##0.0##" Md$"', "USD/share": '#,##0.00" $"', "%": '0.0##" %"'}
+GAP_FR = {"USD bn": '+#,##0.0##" Md$";-#,##0.0##" Md$";0" Md$"', "USD/share": '+0.00" $";-0.00" $";0.00" $"', "%": GAP["%"]}
 PCT = '+0.0"%";-0.0"%";0.0"%"'
-SOURCE = ("Sources: plans are each company's own guidance (press releases and earnings calls); "
-          "results come from its filings with the SEC (EDGAR).")
 THIN = Side(style="thin", color=LINE)
+
+
+def _number(unit):
+    return (NUMBER_FR if french() else NUMBER)[unit]
+
+
+def _today():
+    return f"{dt.date.today():%d/%m/%Y}" if french() else f"{dt.date.today():%d %B %Y}"
 
 
 def _empty(v):
@@ -28,14 +36,14 @@ def _empty(v):
 
 def _header(ws, row, names):
     for i, name in enumerate(names, 1):
-        c = ws.cell(row, i, name)
+        c = ws.cell(row, i, t(name))
         c.font, c.fill = Font(bold=True, color="FFFFFF"), PatternFill("solid", fgColor=HEAD)
         c.alignment = Alignment(vertical="center", wrap_text=True)
     ws.row_dimensions[row].height = 30
 
 
 def _flag(cell, flag):
-    cell.value = FLAG_NAME[flag]
+    cell.value = view.flag_name(flag)
     if flag in FLAG_FILL:
         cell.fill = PatternFill("solid", fgColor=FLAG_FILL[flag])
         cell.font = Font(bold=True, color=FLAG_TEXT[flag])
@@ -69,22 +77,22 @@ def _detail(ws, flagged, companies):
     rows = flagged.sort_values(["ticker", "metric", "period"])
     for i, r in enumerate(rows.itertuples(), 2):
         done = r.status == "reported"
-        values = [c["name"][r.ticker], view.METRICS[r.metric], view.when(r.period, c.fy_end_month[r.ticker]), None,
+        values = [c["name"][r.ticker], view.metric_name(r.metric), view.when(r.period, c.fy_end_month[r.ticker]), None,
                   r.plan_low, r.plan_high, r.actual if done else None, r.gap if done else None,
                   r.gap_pct if done and r.unit != "%" else None,
-                  None, None, r.reason if isinstance(r.reason, str) else None]
+                  None, None, t(r.reason) if isinstance(r.reason, str) else None]
         for j, v in enumerate(values, 1):
             ws.cell(i, j, None if _empty(v) else v)
         _flag(ws.cell(i, 4), r.flag)
         for j in (5, 6, 7):
-            ws.cell(i, j).number_format = NUMBER[r.unit]
-        ws.cell(i, 8).number_format, ws.cell(i, 9).number_format = GAP[r.unit], PCT
+            ws.cell(i, j).number_format = _number(r.unit)
+        ws.cell(i, 8).number_format, ws.cell(i, 9).number_format = (GAP_FR if french() else GAP)[r.unit], PCT
         for j, url in ((10, r.plan_source), (11, r.actual_source)):
             if isinstance(url, str) and url:
-                ws.cell(i, j, "Open").hyperlink = url
+                ws.cell(i, j, t("Open")).hyperlink = url
                 ws.cell(i, j).font = Font(color="0066CC", underline="single")
         if not done:
-            ws.cell(i, 7, "Year in progress" if "part year" in str(r.status) else "Not reported yet").font = Font(color=MUTED)
+            ws.cell(i, 7, t("Year in progress" if "part year" in str(r.status) else "Not reported yet")).font = Font(color=MUTED)
             ws.cell(i, 7).alignment = Alignment(horizontal="right")
     _widths(ws, [20, 22, 16, 13, 12, 12, 17, 13, 10, 12, 13, 90])
     _table(ws, 1, len(rows) + 1, len(names))
@@ -101,11 +109,12 @@ def _summary(ws, flagged, companies):
     done = flagged[flagged.status == "reported"]
     n = done.flag.value_counts()
     kept = int(n.get("green", 0) + n.get("blue", 0))
-    ws["A1"] = "Plan vs actual tracker"
+    ws["A1"] = t("Plan vs actual tracker", "Suivi du plan et du réel")
     ws["A1"].font = Font(size=20, bold=True, color=INK)
-    ws["A2"] = "Each company's own plan (its guidance to investors) set against what it later reported."
+    ws["A2"] = t("Each company's own plan (its guidance to investors) set against what it later reported.",
+                 "Le plan de chaque entreprise (ses prévisions aux investisseurs) comparé à ce qu'elle a publié ensuite.")
     ws["A2"].font = Font(size=11, color=MUTED)
-    ws["A4"] = f"{kept} of {len(done)} plans met or beaten"
+    ws["A4"] = t(f"{kept} of {len(done)} plans met or beaten", f"{kept} plans sur {len(done)} atteints ou dépassés")
     ws["A4"].font = Font(size=16, bold=True, color=INK)
     for j, k in enumerate(["green", "blue", "orange", "red"], 1):
         _flag(ws.cell(6, j), k)
@@ -117,25 +126,28 @@ def _summary(ws, flagged, companies):
     top = 9
     _header(ws, top, names)
     latest = view.latest_headline(flagged).set_index("ticker")
-    for i, t in enumerate(c.index, top + 1):
-        mine = done[done.ticker == t].flag.value_counts()
-        ws.cell(i, 1, c["name"][t]).font = Font(bold=True, color=INK)
+    for i, tk in enumerate(c.index, top + 1):
+        mine = done[done.ticker == tk].flag.value_counts()
+        ws.cell(i, 1, c["name"][tk]).font = Font(bold=True, color=INK)
         ws.cell(i, 2, int(mine.sum()))
         for j, k in enumerate(["green", "blue", "orange", "red"], 3):
             ws.cell(i, j, int(mine.get(k, 0)))
         for j in range(2, 7):
             ws.cell(i, j).alignment = Alignment(horizontal="center")
-        if t in latest.index:
-            r = latest.loc[t]
-            ws.cell(i, 7, f"{view.METRICS[r.metric]}, {view.when(r.period, c.fy_end_month[t])}")
+        if tk in latest.index:
+            r = latest.loc[tk]
+            ws.cell(i, 7, f"{view.metric_name(r.metric)}, {view.when(r.period, c.fy_end_month[tk])}")
             _flag(ws.cell(i, 8), r.flag)
             ws.cell(i, 9, r.gap_pct).number_format = PCT
         for j in range(1, len(names) + 1):
             ws.cell(i, j).border = Border(bottom=THIN)
     note = top + len(c) + 2
-    ws.cell(note, 1, SOURCE).font = Font(italic=True, color=MUTED)
-    ws.cell(note + 1, 1, f"Downloaded {dt.date.today():%d %B %Y}. "
-                         "Green: on plan. Blue: big beat. Orange: small miss. Red: big miss.").font = Font(italic=True, color=MUTED)
+    ws.cell(note, 1, t("Sources: plans are each company's own guidance (press releases and earnings calls); "
+                       "results come from its filings with the SEC (EDGAR).",
+                       "Sources : les plans sont les prévisions de chaque entreprise (communiqués et appels de résultats) ; "
+                       "les résultats viennent de ses documents déposés à la SEC (EDGAR).")).font = Font(italic=True, color=MUTED)
+    ws.cell(note + 1, 1, t(f"Downloaded {_today()}. Green: on plan. Blue: big beat. Orange: small miss. Red: big miss.",
+                           f"Téléchargé le {_today()}. Vert : dans le plan. Bleu : bien mieux. Orange : petit écart. Rouge : gros écart.")).font = Font(italic=True, color=MUTED)
     _widths(ws, [24, 18, 11, 11, 12, 11, 32, 14, 10])
     ws.sheet_view.showGridLines = False
 
@@ -160,10 +172,12 @@ def _forecast(ws, ahead, further, companies):
     c = companies.set_index("ticker")
     names = ["Company", "Measure", "Period", "Type", "Worst case", "Base case", "Best case", "Range (±)",
              "Company plan (low)", "Company plan (high)"]
-    ws["A1"] = "Forecast and estimate to the end of 2027"
+    ws["A1"] = t("Forecast and estimate to the end of 2027", "Prévision et estimation jusqu'à fin 2027")
     ws["A1"].font = Font(size=16, bold=True, color=INK)
-    ws["A2"] = ("This year: the tested forecast. Later periods: an estimate that carries the same method forward, "
-                "with a range that widens the further out it goes. Neither is a company plan.")
+    ws["A2"] = t("This year: the tested forecast. Later periods: an estimate that carries the same method forward, "
+                "with a range that widens the further out it goes. Neither is a company plan.",
+                 "Cette année : la prévision testée. Ensuite : une estimation avec la même méthode, dont la marge "
+                 "s'élargit avec le temps. Aucune des deux n'est un plan de l'entreprise.")
     ws["A2"].font = Font(italic=True, color=MUTED)
     top = 4
     _header(ws, top, names)
@@ -175,13 +189,13 @@ def _forecast(ws, ahead, further, companies):
     rows = rows.sort_values(["order", "metric"], kind="stable")
     for i, r in enumerate(rows.itertuples(), top + 1):
         whole_year = "Q" not in r.period
-        kind = r.kind + (", full year" if whole_year else "")
-        values = [c["name"][r.ticker], view.METRICS[r.metric], view.when(r.period, c.fy_end_month[r.ticker]), kind,
+        kind = t(r.kind) + (t(", full year", ", année entière") if whole_year else "")
+        values = [c["name"][r.ticker], view.metric_name(r.metric), view.when(r.period, c.fy_end_month[r.ticker]), kind,
                   r.worst, r.base, r.best, r.range_pct / 100 if not _empty(r.range_pct) else None, r.plan_low, r.plan_high]
         for j, v in enumerate(values, 1):
             ws.cell(i, j, None if _empty(v) else v)
         for j in (5, 6, 7, 9, 10):
-            ws.cell(i, j).number_format = NUMBER[r.unit]
+            ws.cell(i, j).number_format = _number(r.unit)
         ws.cell(i, 8).number_format = "0%"
         ws.cell(i, 6).font = Font(bold=True, color=INK)
         if r.kind == "Estimate":
@@ -202,13 +216,13 @@ def _bytes(wb):
 def report(flagged, companies, extra=None, ahead=None, further=None):
     """Summary, every plan against its result, the forecast (when given), then any extra tables {sheet name: DataFrame}."""
     wb = Workbook()
-    wb.active.title = "Summary"
+    wb.active.title = t("Summary")
     _summary(wb.active, flagged, companies)
-    _detail(wb.create_sheet("Plan vs actual"), flagged, companies)
+    _detail(wb.create_sheet(t("Plan vs actual")), flagged, companies)
     if ahead is not None:
-        _forecast(wb.create_sheet("Forecast"), ahead, further, companies)
+        _forecast(wb.create_sheet(t("Forecast")), ahead, further, companies)
     for name, df in (extra or {}).items():
-        _plain(wb.create_sheet(name), df)
+        _plain(wb.create_sheet(t(name)), df)
     for ws in wb:
         _printable(ws)
     return _bytes(wb)
@@ -219,7 +233,7 @@ def tables(sheets):
     wb = Workbook()
     wb.remove(wb.active)
     for name, df in sheets.items():
-        _plain(wb.create_sheet(name), df)
+        _plain(wb.create_sheet(t(name)), df)
     for ws in wb:
         _printable(ws)
     return _bytes(wb)
@@ -236,13 +250,14 @@ def own_report(out):
     """The user's own budget (from upload.calculate): a summary, then every line with its coloured result."""
     order = ["green", "blue", "orange", "red"]
     done, wb = out[out.flag.isin(order)], Workbook()
-    ws, detail = wb.active, wb.create_sheet("Budget vs actual")
-    ws.title = "Summary"
+    ws, detail = wb.active, wb.create_sheet(t("Budget vs actual"))
+    ws.title = t("Summary")
     good = int(done.flag.isin(["green", "blue"]).sum())
-    for cell, text, font in (("A1", "Budget vs actual", Font(size=20, bold=True, color=INK)),
-                             ("A3", f"{good} of {len(done)} results on plan or better", Font(size=16, bold=True, color=INK))):
+    for cell, text, font in (("A1", t("Budget vs actual"), Font(size=20, bold=True, color=INK)),
+                             ("A3", t(f"{good} of {len(done)} results on plan or better", f"{good} résultats sur {len(done)} dans le plan ou mieux"), Font(size=16, bold=True, color=INK))):
         ws[cell], ws[cell].font = text, font
-    ws["A2"] = f"Your own budget set against your actuals. Downloaded {dt.date.today():%d %B %Y}."
+    ws["A2"] = t(f"Your own budget set against your actuals. Downloaded {_today()}.",
+                 f"Votre budget comparé à vos chiffres réels. Téléchargé le {_today()}.")
     ws["A2"].font = Font(size=11, color=MUTED)
     for j, k in enumerate(order, 1):
         _flag(ws.cell(5, j), k)
@@ -255,19 +270,20 @@ def own_report(out):
     row = 8
     for metric, g in out.groupby("metric", sort=False):
         row += 1
-        ws.cell(row, 1, metric).font = Font(bold=True, color=INK)
+        ws.cell(row, 1, t(metric)).font = Font(bold=True, color=INK)
         for j, n in enumerate([int((g.flag == k).sum()) for k in order] + [int((~g.flag.isin(order)).sum())], 2):
             ws.cell(row, j, n).alignment = Alignment(horizontal="center")
         for j in range(1, 7):
             ws.cell(row, j).border = Border(bottom=THIN)
-    ws.cell(row + 2, 1, "Limits for a big gap are the ones set in the app when you downloaded this file.").font = Font(italic=True, color=MUTED)
+    ws.cell(row + 2, 1, t("Limits for a big gap are the ones set in the app when you downloaded this file.",
+                               "Les limites d'un gros écart sont celles choisies dans l'application au moment du téléchargement.")).font = Font(italic=True, color=MUTED)
     _widths(ws, [24, 16, 16, 16, 16, 16])
     ws.sheet_view.showGridLines = False
     _printable(ws)
 
     _header(detail, 1, ["Measure", "Period", "Result", "Budget", "Actual", "Gap", "Gap %"])
     for i, r in enumerate(out.itertuples(), 2):
-        for j, v in enumerate([r.metric, r.period, None, r.budget, r.actual, r.gap, r.gap_pct], 1):
+        for j, v in enumerate([t(r.metric), r.period, None, r.budget, r.actual, r.gap, r.gap_pct], 1):
             detail.cell(i, j, None if _empty(v) else v)
         _flag(detail.cell(i, 3), r.flag)
         for j in (4, 5):
